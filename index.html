@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Northline Software · FY2025 report · Inspired Financials</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f7f5;--card:#fff;--soft:#efefeb;--ink:#1c1c1a;--mute:#6b6b66;--line:#e3e3de;
+  --link:#0a6fb3;--brand:#22b8f6;
+  --s1:#1d7fd6;--s2:#f47230;--s3:#00a88a;--past:#b9b9b3;
+  --good:#1b7a3e;--good-bg:#e6f3ea;--warn:#b4530a;--warn-bg:#fff1dc;--bad:#b3261e;--bad-bg:#fbe8e6;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);
+  --r:20px;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#111110;--card:#1c1c1a;--soft:#262624;--ink:#ecece8;--mute:#a1a19a;--line:#33332f;
+  --link:#6ab8ef;--s1:#4aa3ee;--s2:#e76624;--s3:#00a888;--past:#5d5d58;
+  --good:#64d28b;--good-bg:#17301f;--warn:#f0a35c;--warn-bg:#33240f;--bad:#ff8a80;--bad-bg:#3a1a17;
+  --shadow:none;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* nav: translucent bar */
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 78%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:52px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+nav.top ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top li a{display:block;padding:6px 10px;border-radius:99px;font-size:13px;color:var(--mute);white-space:nowrap}
+nav.top li a:hover{color:var(--ink);text-decoration:none}
+nav.top li a.on{color:var(--ink);background:var(--soft)}
+
+/* logo crops (the source image is a 1000×1000 square with the mark in the middle) */
+.logo{display:inline-block;position:relative;overflow:hidden;height:var(--h);width:calc(var(--h)*650/881);flex:none}
+.logo img{position:absolute;width:calc(var(--h)*1000/881);left:calc(var(--h)*-174/881);top:calc(var(--h)*-47/881)}
+.logo.icon{width:calc(var(--h)*549/589)}
+.logo.icon img{width:calc(var(--h)*1000/589);left:calc(var(--h)*-225/589);top:calc(var(--h)*-47/589)}
+@media (prefers-color-scheme:dark){.logo.full{background:#fff;border-radius:10px;box-sizing:content-box;padding:8px 10px}}
+
+/* type */
+.eyebrow{font-size:15px;font-weight:600;color:var(--link);margin:0 0 10px}
+h1{font-size:clamp(44px,7.6vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0 0 14px}
+h3{font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.02em;font-weight:650;margin:0}
+.lede{font-size:clamp(19px,2.1vw,24px);line-height:1.4;color:var(--mute);max-width:820px;margin:18px 0 0;letter-spacing:-.01em}
+.lede b{color:var(--ink);font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+section{padding:96px 0 8px}
+section>.wrap>.intro{max-width:780px;color:var(--mute);font-size:19px;margin:0 0 36px}
+
+/* hero */
+.hero{padding:88px 0 40px}
+.hero .by{display:flex;align-items:center;gap:14px;margin-top:34px;color:var(--mute);font-size:14px}
+
+/* cards and grids */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:26px 28px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:900px){.g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}.card{padding:22px 20px}section{padding-top:64px}.hero{padding-top:56px}}
+.card h4{font-size:19px;letter-spacing:-.01em;margin:0 0 4px;font-weight:650}
+.card .sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+
+/* stat tiles */
+.tile .k{font-size:14px;color:var(--mute);font-weight:500}
+.tile .v{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:8px 0 10px}
+.tile .n{font-size:14px;color:var(--mute);margin-top:10px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;line-height:1.4}
+.pill.good{color:var(--good);background:var(--good-bg)}.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}.pill.neutral{color:var(--mute);background:var(--soft)}
+
+/* observations */
+.obs{padding:34px 34px 28px}
+.obs .head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start}
+.obs .num{font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--past)}
+.obs .worth{font-size:clamp(22px,2.4vw,28px);font-weight:650;letter-spacing:-.02em;margin:18px 0 6px}
+.obs .one{color:var(--mute);font-size:18px;margin:0;max-width:880px}
+details.more{margin-top:20px;border-top:1px solid var(--line)}
+details.more>summary{list-style:none;cursor:pointer;padding:16px 0 4px;font-weight:600;color:var(--link);font-size:16px;display:flex;align-items:center;gap:8px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s}
+details.more[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;padding:18px 0 6px}
+@media (max-width:760px){.detail{grid-template-columns:1fr}}
+.detail h5{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px;font-weight:650}
+.detail p{margin:0;font-size:16px}
+.detail ul{margin:0;padding:0 0 0 18px;font-size:16px}.detail li{margin:0 0 10px}
+.detail .wide{grid-column:1/-1}
+.src{display:inline-block;margin-left:6px;font-size:12px;color:var(--mute);background:var(--soft);border-radius:6px;padding:1px 7px;white-space:nowrap}
+ul.do{list-style:none;padding:0}ul.do li{position:relative;padding-left:28px}
+ul.do li::before{content:"";position:absolute;left:2px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--good-bg);box-shadow:inset 0 0 0 1.5px var(--good)}
+ul.do li::after{content:"";position:absolute;left:7px;top:7px;width:4px;height:7px;border-right:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(45deg)}
+
+/* charts */
+.chart{position:relative}
+.plot{position:relative;min-height:240px}
+.plot svg{display:block;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.legend .lg{display:inline-flex;align-items:center;gap:7px}
+.key{display:inline-block;flex:none}.key.line{width:14px;height:2.5px;border-radius:2px}.key.box{width:10px;height:10px;border-radius:3px}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .base{stroke:var(--mute);stroke-width:1;opacity:.5}
+svg .tick{fill:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+svg .lab{fill:var(--ink);font-size:12.5px}
+svg .val{fill:var(--ink);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+svg .end-v{fill:var(--ink);font-size:13px;font-weight:650}
+svg .end-n{fill:var(--mute);font-size:12px}
+svg .anno{stroke:var(--mute);stroke-width:1;opacity:.6}
+svg .anno-t{fill:var(--mute);font-size:12px}
+svg .cross{stroke:var(--mute);stroke-width:1}
+svg .conn{stroke:var(--mute);stroke-width:1;opacity:.45}
+svg .hit{outline:none;cursor:crosshair}
+svg .bar{transition:opacity .15s}
+svg .bar:hover,svg .bar:focus{opacity:.78;outline:none}
+.tip{position:absolute;display:none;pointer-events:none;z-index:5;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 6px 24px rgba(0,0,0,.12);border-radius:12px;padding:10px 12px;font-size:13px;min-width:150px}
+.tip-h{color:var(--mute);font-size:12px;margin-bottom:6px}
+.tip-r{display:flex;align-items:center;gap:8px;white-space:nowrap}.tip-r b{font-variant-numeric:tabular-nums}.tip-r span{color:var(--mute)}
+.seg{display:flex;gap:2px;height:28px;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+.seg>div{display:flex;align-items:center;padding:0 10px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;min-width:0;border-radius:4px}
+.seg>div span{overflow:visible}
+details.numbers{margin-top:14px}
+details.numbers>summary{cursor:pointer;font-size:13px;color:var(--link);list-style:none}
+details.numbers>summary::-webkit-details-marker{display:none}
+details.numbers[open]>summary{margin-bottom:10px}
+
+/* tables */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12.5px;font-weight:600;color:var(--mute);text-align:right}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:180px}
+td{font-variant-numeric:tabular-nums}
+tr.total td{font-weight:650;border-top:1px solid var(--mute)}
+tr.ratio td{color:var(--mute);font-style:italic;font-size:14px}
+td.l,th.l{text-align:left;white-space:normal}
+td.wrap{white-space:normal;min-width:220px;color:var(--mute);font-size:14px;text-align:left}
+tr.group td{font-weight:650;color:var(--ink);background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+
+/* questions + footer */
+ol.q{margin:0;padding:0;list-style:none;counter-reset:q}
+ol.q li{counter-increment:q;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid var(--line);font-size:17px}
+ol.q li::before{content:counter(q);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--soft);
+  color:var(--ink);font-weight:650;font-size:14px;display:grid;place-items:center}
+.qgroup{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:650;margin:26px 0 2px}
+footer{margin-top:110px;padding:48px 0 60px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+footer ul{columns:2;column-gap:32px;padding:0 0 0 16px;margin:10px 0 0}
+@media (max-width:640px){footer ul{columns:1}}
+footer li{margin:0 0 6px;break-inside:avoid}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media print{nav.top{display:none}.reveal{opacity:1;transform:none}section{padding-top:32px;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo icon" style="--h:24px"><img src="https://www.inspiredfinancials.com/assets/new_logo_full-1An0bLFb.png" alt=""></span><span>Northline · FY2025</span></a>
+    <ul id="navlinks">
+      <li><a href="#overview">Overview</a></li><li><a href="#observations">Observations</a></li>
+      <li><a href="#profit">Profit</a></li><li><a href="#cash">Cash</a></li><li><a href="#sales">Sales</a></li>
+      <li><a href="#subscriptions">Subscriptions</a></li><li><a href="#compare">How you compare</a></li>
+      <li><a href="#forecast">2026</a></li><li><a href="#questions">Questions</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap reveal">
+    <p class="eyebrow" id="hero-eyebrow"></p>
+    <h1 id="hero-title"></h1>
+    <p class="lede" id="hero-lede"></p>
+    <div class="by"><span>Prepared by</span><span class="logo full" style="--h:96px"><img src="https://www.inspiredfinancials.com/assets/new_logo_full-1An0bLFb.png" alt="Inspired Financials"></span></div>
+  </div>
+</header>
+
+<section id="overview"><div class="wrap">
+  <h2 class="reveal">2025 in six numbers.</h2>
+  <p class="intro reveal">At 31 December 2025, or for the full year, against 2024.</p>
+  <div class="grid g3" id="six"></div>
+</div></section>
+
+<section id="observations"><div class="wrap">
+  <h2 class="reveal">Three things we noticed.</h2>
+  <p class="intro reveal">Each one comes with what's going well, the proof from your own books, our reasoning and what we recommend. The figures come straight from your ledger and tie to Zero. Where we suggest a cause, we say so and ask for your view.</p>
+  <div class="grid" id="obs" style="gap:20px"></div>
+</div></section>
+
+<section id="profit"><div class="wrap">
+  <h2 class="reveal">Where the profit went.</h2>
+  <p class="intro reveal" id="profit-intro"></p>
+  <div class="card reveal"><h4>Profit after tax, 2024 to 2025</h4><p class="sub">Green adds to profit, red takes away. Hover or tab through the bars for each amount.</p><div id="bridge"></div></div>
+  <div class="card reveal" style="margin-top:16px"><h4>Profit and loss</h4><p class="sub">Years ended 31 December. Every line is a formula on the general ledger and ties to Zero.</p><div class="tw" id="pl"></div></div>
+</div></section>
+
+<section id="cash"><div class="wrap">
+  <h2 class="reveal">Profitable, with less cash.</h2>
+  <p class="intro reveal" id="cash-intro"></p>
+  <div class="card reveal"><h4>Cash in the bank vs money customers owe you</h4><p class="sub">Month end, January 2024 to December 2025. Cash is the main account plus savings.</p><div id="cashchart"></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal"><h4>How cash moved in 2025</h4><p class="sub">From profit to cash.</p><div class="tw" id="cashbridge"></div></div>
+    <div class="card reveal"><h4>Balance sheet</h4><p class="sub">At 31 December.</p><div class="tw" id="bs"></div></div>
+  </div>
+  <div class="card reveal" style="margin-top:16px"><h4>Money in vs money out, each month</h4><p class="sub">Money out is all costs before depreciation, interest and tax.</p><div id="inout"></div></div>
+</div></section>
+
+<section id="sales"><div class="wrap">
+  <h2 class="reveal">More activity. Not yet more customers.</h2>
+  <p class="intro reveal" id="sales-intro"></p>
+  <div class="grid g4" id="salestiles"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal"><h4>Sales funnel</h4><p class="sub">Leads by the year they were created, from Tubspot.</p><div id="funnel"></div></div>
+    <div class="card reveal"><h4>Did 'won' deals become paying customers?</h4><p class="sub" id="won-sub"></p><div id="wonseg"></div>
+      <h4 style="margin-top:26px">Why deals were lost</h4><p class="sub">Grouped reasons, both years.</p><div id="lost"></div></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card reveal"><h4>By lead source</h4><p class="sub">Leads, deals won and win rate.</p><div class="tw" id="bysource"></div></div>
+    <div class="card reveal"><h4>By salesperson</h4><p class="sub">Leads, deals won and win rate.</p><div class="tw" id="byperson"></div></div>
+  </div>
+  <div class="card reveal" style="margin-top:16px"><h4>Open pipeline at 1 January 2026</h4><p class="sub">Deals still open in Tubspot.</p><div class="tw" id="pipeline"></div></div>
+</div></section>
+
+<section id="subscriptions"><div class="wrap">
+  <h2 class="reveal">Customers stay. They don't pay more.</h2>
+  <p class="intro reveal" id="subs-intro"></p>
+  <div class="grid g2">
+    <div class="card reveal"><h4>Yearly subscription income (ARR)</h4><p class="sub">Monthly subscription income × 12.</p><div id="arr"></div></div>
+    <div class="card reveal"><h4>Paying customers</h4><p class="sub">Active subscription customers each month.</p><div id="custs"></div></div>
+  </div>
+  <div class="grid g5" id="saas" style="margin-top:16px"></div>
+  <p class="small reveal" style="margin-top:12px">n/a: needs 2023 figures, and the ledger starts in January 2024. Typical figures are medians for similar private software companies: see how you compare.</p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2 class="reveal">How you compare.</h2>
+  <p class="intro reveal">Northline against published medians for private B2B software companies. Indicative only: survey medians, mostly from US and UK companies.</p>
+  <div class="card reveal"><div class="tw" id="bench"></div></div>
+</div></section>
+
+<section id="forecast"><div class="wrap">
+  <h2 class="reveal">2026: same sales, two outcomes.</h2>
+  <p class="intro reveal" id="fc-intro"></p>
+  <div class="grid g2">
+    <div class="card reveal"><h4>Profit after tax</h4><p class="sub">2025 actual and the two 2026 versions.</p><div id="fcprofit"></div></div>
+    <div class="card reveal"><h4>Cash at 31 December</h4><p class="sub" id="fc-cash-sub"></p><div id="fccash"></div></div>
+  </div>
+  <div class="card reveal" style="margin-top:16px"><h4>The 2026 forecast in full</h4><p class="sub" id="fc-method"></p><div class="tw" id="fctable"></div>
+    <p class="small" id="fc-check" style="margin-top:14px"></p></div>
+</div></section>
+
+<section id="questions"><div class="wrap">
+  <h2 class="reveal">Questions for you.</h2>
+  <p class="intro reveal">Your answers turn our reading of the numbers into firm conclusions.</p>
+  <div class="card reveal" id="qs"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="row">
+    <span class="logo full" style="--h:96px"><img src="https://www.inspiredfinancials.com/assets/new_logo_full-1An0bLFb.png" alt="Inspired Financials"></span>
+    <div style="flex:1;min-width:260px">
+      <p style="margin:0 0 6px;color:var(--ink);font-weight:600">Prepared by Inspired Financials for Northline Software Ltd. Confidential.</p>
+      <p style="margin:0">Years ended 31 December 2024 and 2025. Built from the Zero general ledger and the Tubspot leads extract; every figure ties to the reporting pack workbook. Benchmarks are indicative.</p>
+      <p style="margin:18px 0 0;color:var(--ink);font-weight:600">Sources</p>
+      <ul id="sources"></ul>
+    </div>
+  </div>
+</div></footer>
+
+<script id="report-data" type="application/json">{"company":"Northline Software Ltd","generated":"2026-12-06","six":[{"label":"SALES (REVENUE)","value":1523700,"delta":"▲ 21% on 2024 (£1,260k)","note":"Subscriptions £1,406k, professional services £118k. Savings interest is shown separately."},{"label":"PROFIT AFTER TAX (WHAT YOU KEPT)","value":65213.6800000001,"delta":"▼ 36% on 2024 (£102k)","note":"That's 4.3% of sales (2024: 8.1%). Why: observation 1."},{"label":"CASH IN THE BANK","value":465352.98,"delta":"▼ 17% on 2024 (£560k)","note":"Down, even though you made a profit. Why: observation 2."},{"label":"OWED BY CUSTOMERS (LOWER IS BETTER)","value":375120,"delta":"▲ 162% on 2024 (£143k)","note":"Debtor days 34 → 71. £242k is 31–60 days old: one missed collection."},{"label":"PAYING CUSTOMERS","value":39,"delta":"▲ 5 on 2024 (34)","note":"7 joined and 2 left in 2025. Customers keep 97% of their spending each year."},{"label":"YEARLY SUBSCRIPTION INCOME (ARR)","value":1494600,"delta":"▲ 19% on 2024 (£1,257k)","note":"A year of today's subscriptions. Typical growth for a business your size: about 25%."}],"observations":[{"title":"1. Strong growth, but profit fell: running the service costs more every month, and prices haven't moved in two years","urgency":"ACT SOON","worth":"About £152k a year of extra profit","sentence":"Sales grew 21% to £1.52m, but profit after tax fell from £102k to £65k. Running the service now takes 27.0% of sales (2024: 22.6%), and sales and marketing costs rose 61%.","well":"Revenue grew 21% to £1.52m (excluding savings interest). ARR is up from £1.26m to £1.49m, customers from 34 to 39, and only 2 customers left in 2025. Customers clearly value the product.","found":"Two things pulled profit down. Running the service: the main hosting supplier, Stackregion, has charged a little more every single month for two years, with a jump in June 2025, while no existing customer pays more than a year ago. And sales and marketing spend rose much faster than sales (observation 3 looks at what it bought).","proof":[{"text":"Stackregion's monthly bill went from £9,000 in January 2024 to £26,000 in December 2025: 2.9 times as much. It rose by exactly £350 every month to May 2025, jumped by £8,400 in June 2025 (bill BILL-00276), then rose by £500 every month.","source":"Evidence 1 - Costs"},{"text":"Over the same two years, paying customers went from 28 to 39. So hosting per customer per month rose from £398 to £722.","source":"Evidence 1 - Costs"},{"text":"Hosting and data now take 22.6% of every £1 of subscription income (January 2024: 12.9%), and gross margin fell from 77.4% to 73.0%.","source":"Summary"},{"text":"Prices: All 32 customers who were with you in both Decembers paid exactly the same monthly fee, and none paid more. The only changes in two years are one-month credit notes.","source":"Evidence 1 - Costs"},{"text":"Sales and marketing costs rose from £228k to £365k (61%), while sales grew 21%.","source":"Evidence 3 - Sales"}],"reasoning":[{"text":"Typical software companies spend about 5% of revenue on hosting plus 3–4% on the people who run it: around 8% in total (SaaS Capital, 2026 spending benchmarks). You're at 17.5%."},{"text":"A bill that rises by a fixed amount every month, whatever happens to customer numbers, looks like an automatic price increase in the contract, or capacity that was added and never switched off. It isn't growth in use, which makes it fixable: about 29% of cloud spend is typically wasted (Flexera, State of the Cloud)."},{"text":"Your customers are loyal: they keep 97% of their spending each year, against about 91% for similar contract sizes (SaaS Capital). That is the best sign a modest price rise will stick. With UK prices up roughly 2.5–4% a year, a price that never moves is a real-terms cut."}],"recommend":[{"text":"Ask Stackregion for an itemised bill, check the contract for automatic increases, and get one competing quote. Bringing hosting back to its 2024 share of sales is worth about £77k a year."},{"text":"Introduce an annual price review. A 5% rise at renewal, with 60–90 days' notice, is worth about £75k a year. Even if one average customer left because of it, you'd still be about £34k a year better off."},{"text":"Together these are worth about £152k: more than your whole 2025 trading profit before depreciation, interest and tax (£107k)."},{"text":"Track gross margin and hosting per customer every month in the pack, so a supplier price rise shows up straight away."}],"sure":"Certain: every hosting bill and every customer's monthly fee is on 'Evidence 1 - Costs' and ties to Zero. Whether it's a contract escalator or unused capacity needs the Stackregion contract (questions 1–2)."},{"title":"2. Profitable, but cash in the bank went down by £95k: one month's customer payments were never collected","urgency":"ACT NOW","worth":"About £242k of overdue invoices to collect now","sentence":"You made £65k of profit, but cash in the bank went down from £560k to £465k (down £95k), because £232k more is now sitting in unpaid invoices.","well":"The business made £65k of profit after tax, still has £345k in savings, and the money is owed to you, not lost. Until August 2025 collections ran like clockwork: customer payments arrived in one batch on the 27th of every month.","found":"Your customers' payments arrive in one batch on the 27th of each month (it looks like a Direct Debit collection run). In August 2025 no batch arrived at all. Since then each month's batch has been collecting invoices from two months earlier instead of one, so collections have been running a month behind. The money is still owed to you: it just hasn't been collected. The business has been topping up the main account from savings since then.","proof":[{"text":"Money owed by customers went from £143k at the end of 2024 to £375k at the end of 2025, and cash went from £560k to £465k, even though the business made £65k of profit.","source":"Summary"},{"text":"Every customer payment in Zero arrives on the 27th of the month. August 2025 has none: £0 received, and no customer money in the bank account that month either.","source":"Evidence 2 - Cash"},{"text":"Before August, each batch paid the previous month's invoices. Since September, each batch matches the invoices of two months earlier: September's batch (£103,800) exactly matches July's invoices (£103,800), and December's (£140,040) matches October's (£140,040).","source":"Evidence 2 - Cash"},{"text":"Average days from invoice to payment, by quarter: 47, 44, 44, 46 in 2024, then 48, 44, 58 and 77 in 2025. Measured on year-end balances, debtor days rose from 34 to 71.","source":"Evidence 2 - Cash"},{"text":"At the end of 2024 every unpaid invoice was under 30 days old. At the end of 2025, £242k was 31–60 days old, and 28 of 32 customers had two or more invoices unpaid.","source":"Evidence 2 - Cash"}],"reasoning":[{"text":"A typical UK small business gets paid in about 29 days (Xero Small Business Insights, 2025 average). Large UK businesses pay their suppliers in 32 days on average (Department for Business and Trade, 2025). Your customers now take more than twice as long."},{"text":"Our reasoning: when 28 of 32 customers 'slow down' in the same month, and the bank shows no customer money at all that month, the likeliest explanation is a missed collection on your side, not 28 customers struggling at once. That's good news: it can be put right in one go."}],"recommend":[{"text":"This week: check the August 2025 bank statement and your payment provider. If the run was missed, collect the overdue month in one catch-up run: about £242k (the invoices now 31–60 days old)."},{"text":"Chase the two biggest balances first: Quay North (£55k) and Fenwick Retail (£40k), both annual invoices raised on 1 November and together 25% of all money owed."},{"text":"Then move every customer to automatic payment (Direct Debit or card) taken on the 1st of each month in advance, with annual plans collected on the invoice date. Fast money in, steady money out: money owed would fall close to zero, freeing up to about £375k of cash."},{"text":"Give one person the job of checking each month that the collection ran and matched the invoices. We'll add 'collected vs invoiced' to the monthly pack, so a missed month shows within days, not months."}],"sure":"The figures are certain and tie to the balance sheet. The missed collection run is our reading of the pattern: please confirm it (questions 3–4)."},{"title":"3. Sales activity is up, but it isn't yet turning into new paying customers, and the CRM can't show why","urgency":"ACT NOW","worth":"£292k of 'won' deals were never invoiced: to check","sentence":"You spent £138k more on sales and marketing in 2025, but the number of new paying customers went down, from 8 to 7.","well":"Leads rose 36% (105 → 143) and the win rate improved from 34% to 40% of decided deals; deals won grew from 11 to 18. The team is busier and closing more in Tubspot.","found":"In 2025 you invested in growth: paid advertising doubled from January and a second salesperson joined in July. Tubspot says it worked. Your invoices in Zero say it hasn't yet: fewer new paying customers than in 2024, and most deals marked 'won' never became a new invoice. Gaps in the Tubspot data hide the real picture.","proof":[{"text":"But Zero shows 7 new paying customers in 2025, against 8 in 2024. From April to December, when January's extra spend should have paid off, there were 4 new customers, against 7 in the same months of 2024.","source":"Evidence 3 - Sales"},{"text":"We checked all 29 'won' deals against your invoices: 12 (order value £292k) were never invoiced, 17 were customers already paying before the deal was logged, and 0 became a new paying customer after the win.","source":"Evidence 3 - Sales"},{"text":"Of the 15 customers who started paying since February 2024, 11 aren't in Tubspot at all and 4 were added only after they started paying.","source":"Evidence 3 - Sales"},{"text":"About 30% of leads never got a sales call, and only 3 of those became an opportunity: the cheapest growth available.","source":"Sales performance"},{"text":"Tubspot data gaps: 11 of the 14 open deals are past their expected close date, 4 won deals have no value, lost reasons are often blank, and one £420k order looks like a typing error (Acme Group is billed about £22k a year).","source":"Sales performance"}],"reasoning":[{"text":"New-business software deals take about 91 days to close on average (Ebsta × Pavilion, GTM Benchmarks Report 2025). So January's extra advertising should have been turning into paying customers from about April 2025."},{"text":"A new salesperson takes about 6 months to become fully productive (Bridge Group, State of Sales 2026: average ramp 6.2 months). July's hire has had 5 months, so it's too early to judge them. We'd expect their results to show from early 2026."},{"text":"Our reasoning: the spend itself is not the problem. Sales and marketing at 24% of sales is normal for a business your size (typical: about 23%). The problem is that we can't trace the extra spend to extra paying customers, and the sales system doesn't record where your customers actually come from. That points to a gap between sales and billing, not to a market that has dried up."}],"recommend":[{"text":"This month: go through the 12 'won but never invoiced' deals with your sales team, one by one. If some are real customers who haven't been billed, that is money owed to you."},{"text":"Make 'first invoice sent' the step that closes a deal in Tubspot, and pay commission on invoiced deals only."},{"text":"Call every lead within 48 hours, clean up the stale pipeline monthly, and make order value, lost reason and lead source mandatory in Tubspot, so in six months we can show which spending works."},{"text":"Keep advertising at today's level, but don't increase it until early-2026 results come in. We'll review it with you in April."}],"sure":"The numbers are certain: they come straight from your ledger and Tubspot. The cause needs your input (questions 5–7)."}],"questions":[{"group":"Observation 1 · costs","items":["Did the Stackregion hosting contract or usage change in June 2025? Can we see the contract and an itemised bill?","When were your prices last reviewed, and what do your customer contracts allow?"]},{"group":"Observation 2 · cash","items":["Do customers pay by Direct Debit, and who submits the monthly collection? What happened in August 2025?","Who owns credit control today, and what payment terms are in your customer contracts?"]},{"group":"Observation 3 · sales","items":["Several 'won' deals in Tubspot never became invoices in Zero: are they billed under another name, lost after signing, or not started yet?","Is the £420k Acme Group order correct? (They are billed about £22k a year.)","How are sales commission and the year-end bonus calculated, and how did your 2025 customers find you?"]},{"group":"Data housekeeping","items":["Hart & Co and Peckham Digital are each invoiced under two names – can we tidy the customer records in Zero? And are the Acme, Calder and Hartwell 'Group' accounts separate customers?","Does Tubspot's 'Opportunity close date' mean the expected close date, or the date the opportunity was created? It looks like the latter."]}],"pl":[{"label":"Subscription revenue","fy24":1156800,"fy25":1405700,"chg":248900,"pct":0.215162517289073,"rev24":0.918240990633434,"rev25":0.922556933779616,"total":false,"ratio":false},{"label":"Professional services","fy24":103000,"fy25":118000,"chg":15000,"pct":0.145631067961165,"rev24":0.0817590093665661,"rev25":0.0774430662203846,"total":false,"ratio":false},{"label":"Total revenue","fy24":1259800,"fy25":1523700,"chg":263900,"pct":0.209477694872202,"rev24":1,"rev25":1,"total":true,"ratio":false},{"label":"Hosting and data","fy24":156900,"fy25":266800,"chg":109900,"pct":0.70044614404079,"rev24":0.124543578345769,"rev25":0.175100085318632,"total":false,"ratio":false},{"label":"Payment processing fees","fy24":33440.16,"fy25":38758.68,"chg":5318.52,"pct":0.159045889732585,"rev24":0.0265440228607716,"rev25":0.0254372120496161,"total":false,"ratio":false},{"label":"Support and implementation contractors","fy24":94240,"fy25":106000,"chg":11760,"pct":0.124787775891341,"rev24":0.0748055246864582,"rev25":0.0695675001640743,"total":false,"ratio":false},{"label":"Total cost of sales","fy24":284580.16,"fy25":411558.68,"chg":126978.52,"pct":0.446195968123709,"rev24":0.225893125892999,"rev25":0.270104797532323,"total":true,"ratio":false},{"label":"Gross profit","fy24":975219.84,"fy25":1112141.32,"chg":136921.48,"pct":0.140400630077419,"rev24":0.774106874107001,"rev25":0.729895202467677,"total":true,"ratio":false},{"label":"Gross margin %","fy24":0.774106874107001,"fy25":0.729895202467677,"chg":-0.0442116716393237,"pct":null,"rev24":null,"rev25":null,"total":false,"ratio":true},{"label":"Sales","fy24":157020,"fy25":226430,"chg":69410,"pct":0.442045599286715,"rev24":0.124638831560565,"rev25":0.148605368510862,"total":false,"ratio":false},{"label":"Marketing","fy24":70540,"fy25":138840,"chg":68300,"pct":0.968244967394386,"rev24":0.0559930147642483,"rev25":0.0911202992715101,"total":false,"ratio":false},{"label":"Product and engineering","fy24":309996,"fy25":347340,"chg":37344,"pct":0.120466070529942,"rev24":0.246067629782505,"rev25":0.227958259499902,"total":false,"ratio":false},{"label":"General and admin (excl. depreciation)","fy24":281880,"fy25":292380,"chg":10500,"pct":0.0372498935717327,"rev24":0.223749801555803,"rev25":0.191888166962,"total":false,"ratio":false},{"label":"Total operating expenses","fy24":819436,"fy25":1004990,"chg":185554,"pct":0.226441113155878,"rev24":0.650449277663121,"rev25":0.659572094244274,"total":true,"ratio":false},{"label":"EBITDA","fy24":155783.84,"fy25":107151.32,"chg":-48632.5199999999,"pct":-0.312179491788108,"rev24":0.12365759644388,"rev25":0.0703231082234036,"total":true,"ratio":false},{"label":"EBITDA margin %","fy24":0.12365759644388,"fy25":0.0703231082234036,"chg":-0.0533344882204764,"pct":null,"rev24":null,"rev25":null,"total":false,"ratio":true},{"label":"Depreciation","fy24":20475,"fy25":28395,"chg":7920,"pct":0.386813186813187,"rev24":0.0162525797745674,"rev25":0.0186355581807442,"total":false,"ratio":false},{"label":"Operating profit","fy24":135308.84,"fy25":78756.3200000001,"chg":-56552.5199999999,"pct":-0.417951406574766,"rev24":0.107405016669313,"rev25":0.0516875500426594,"total":true,"ratio":false},{"label":"Savings interest received","fy24":8891.74,"fy25":15395.26,"chg":6503.52,"pct":0.731411399793516,"rev24":0.00705805683441816,"rev25":0.0101038655903393,"total":false,"ratio":false},{"label":"Loan interest","fy24":8000.04,"fy25":7200,"chg":-800.039999999999,"pct":-0.1000044999775,"rev24":0.00635024607080489,"rev25":0.00472533963378618,"total":false,"ratio":false},{"label":"Profit before tax","fy24":136200.54,"fy25":86951.5800000001,"chg":-49248.9599999999,"pct":-0.361591517919091,"rev24":0.108112827432926,"rev25":0.0570660759992125,"total":true,"ratio":false},{"label":"Corporation tax","fy24":34050.14,"fy25":21737.9,"chg":-12312.24,"pct":-0.361591464822171,"rev24":0.0270282108271154,"rev25":0.014266522281289,"total":false,"ratio":false},{"label":"Net profit","fy24":102150.4,"fy25":65213.6800000001,"chg":-36936.7199999999,"pct":-0.361591535618068,"rev24":0.0810846166058104,"rev25":0.0427995537179235,"total":true,"ratio":false},{"label":"Net margin %","fy24":0.0810846166058104,"fy25":0.0427995537179235,"chg":-0.0382850628878869,"pct":null,"rev24":null,"rev25":null,"total":false,"ratio":true}],"bs":[{"label":"Cash at bank","fy24":560181.54,"fy25":465352.98,"chg":-94828.5600000001,"total":false},{"label":"Trade debtors","fy24":143040,"fy25":375120,"chg":232080,"total":false},{"label":"Prepayments","fy24":3000,"fy25":3600,"chg":600,"total":false},{"label":"Computer equipment (net)","fy24":44525,"fy25":38130,"chg":-6395,"total":false},{"label":"Total assets","fy24":750746.54,"fy25":882202.98,"chg":131456.44,"total":true},{"label":"Trade creditors and accruals","fy24":70412,"fy25":90568,"chg":20156,"total":false},{"label":"Deferred revenue","fy24":112800,"fy25":186800,"chg":74000,"total":false},{"label":"VAT, PAYE and corporation tax","fy24":101164.14,"fy25":93250.9,"chg":-7913.24000000001,"total":false},{"label":"Loan","fy24":100000,"fy25":80000,"chg":-20000,"total":false},{"label":"Total liabilities","fy24":384376.14,"fy25":450618.9,"chg":66242.76,"total":true},{"label":"Net assets","fy24":366370.4,"fy25":431584.08,"chg":65213.6799999999,"total":true},{"label":"Share capital","fy24":100000,"fy25":100000,"chg":0,"total":false},{"label":"Retained earnings","fy24":266370.4,"fy25":331584.08,"chg":65213.68,"total":false},{"label":"Total equity","fy24":366370.4,"fy25":431584.08,"chg":65213.68,"total":true}],"cash_bridge":[{"label":"Cash at 31 Dec 2024","value":560181.54},{"label":"Net profit","value":65213.6800000001},{"label":"Add back depreciation (non-cash)","value":28395},{"label":"Increase in trade debtors and prepayments","value":-232680},{"label":"Increase in deferred revenue (billed in advance)","value":74000},{"label":"Change in creditors, accruals and taxes","value":12242.76},{"label":"Computer equipment bought","value":-22000},{"label":"Loan repaid","value":-20000},{"label":"Cash at 31 Dec 2025","value":465352.98}],"metrics":[{"label":"ARR – annual recurring revenue (Dec MRR x 12)","fy24":1257000,"fy25":1494600,"chg":0.189021479713604},{"label":"Subscription customers at year end","fy24":34,"fy25":39,"chg":0.147058823529412},{"label":"New subscription customers in year","fy24":8,"fy25":7,"chg":-0.125},{"label":"Customers lost in year","fy24":2,"fy25":2,"chg":0},{"label":"Average revenue per customer per month (Dec)","fy24":3080.88235294118,"fy25":3193.58974358974,"chg":0.0365828284682699},{"label":"Revenue growth %","fy24":null,"fy25":0.209477694872202,"chg":null},{"label":"Sales and marketing as % of revenue","fy24":0.180631846324813,"fy25":0.239725667782372,"chg":0.0590938214575584},{"label":"Trade debtors as days of billing","fy24":34.2313139260425,"fy25":71.1784154709919,"chg":1.07933635339778},{"label":"Cash at year end","fy24":560181.54,"fy25":465352.98,"chg":-0.169281836741711}],"saas":[{"label":"Customer churn (lost ÷ customers at 1 Jan)","fy24":0.0714285714285714,"fy25":0.0588235294117647,"chg":-0.0126050420168067},{"label":"Revenue kept, excl. upsell (GRR)","fy24":"n/a","fy25":0.967541766109785,"chg":null},{"label":"Revenue kept, incl. upsell (NRR)","fy24":"n/a","fy25":0.967541766109785,"chg":null},{"label":"Rule of 40 (growth % + EBITDA margin %)","fy24":"n/a","fy25":0.279800803095606,"chg":null},{"label":"CAC payback (months of gross profit)","fy24":13.9983132028003,"fy25":21.5707631705133,"chg":0.540954460584454}],"monthly":[{"m":"2024-01","in":86750,"out":79506.68,"cash":334875.82,"owed":199800},{"m":"2024-02","in":85950,"out":83749.32,"cash":446413.12,"owed":137760},{"m":"2024-03","in":118250,"out":102160.48,"cash":497583.4,"owed":115080},{"m":"2024-04","in":94650,"out":90054.84,"cash":455959.46,"owed":115800},{"m":"2024-05","in":95250,"out":84654.28,"cash":461284.22,"owed":86280},{"m":"2024-06","in":112850,"out":97324.44,"cash":460082.97,"owed":150600},{"m":"2024-07","in":97450,"out":86719.8,"cash":457608.52,"owed":87480},{"m":"2024-08","in":101550,"out":85884.04,"cash":456195.99,"owed":92400},{"m":"2024-09","in":99550,"out":89096.64,"cash":458195.04,"owed":115920},{"m":"2024-10","in":145050,"out":104570.16,"cash":451424.74,"owed":180600},{"m":"2024-11","in":102750,"out":89818.6,"cash":516410.19,"owed":136560},{"m":"2024-12","in":119750,"out":110476.88,"cash":560181.54,"owed":143040},{"m":"2025-01","in":112650,"out":102847.08,"cash":516755.99,"owed":259200},{"m":"2025-02","in":135550,"out":107959.6,"cash":663670.81,"owed":187680},{"m":"2025-03","in":114450,"out":98130.64,"cash":738155.54,"owed":101880},{"m":"2025-04","in":112950,"out":96931.84,"cash":651342.32,"owed":133560},{"m":"2025-05","in":164050,"out":126517.88,"cash":665065.46,"owed":161400},{"m":"2025-06","in":116050,"out":107624.2,"cash":668738.71,"owed":148440},{"m":"2025-07","in":115350,"out":132547.8,"cash":658859.13,"owed":103800},{"m":"2025-08","in":128250,"out":118719,"cash":519923.8,"owed":222240},{"m":"2025-09","in":120750,"out":131872.4,"cash":460729.37,"owed":312480},{"m":"2025-10","in":118550,"out":118114.4,"cash":402880.43,"owed":334080},{"m":"2025-11","in":160550,"out":135079.92,"cash":469571.25,"owed":382320},{"m":"2025-12","in":124550,"out":140203.92,"cash":465352.98,"owed":375120}],"mrr":[{"m":"2024-01","arr":1041000,"customers":28},{"m":"2024-02","arr":1031400,"customers":28},{"m":"2024-03","arr":1083000,"customers":29},{"m":"2024-04","arr":1135800,"customers":31},{"m":"2024-05","arr":1143000,"customers":32},{"m":"2024-06","arr":1138200,"customers":31},{"m":"2024-07","arr":1169400,"customers":32},{"m":"2024-08","arr":1218600,"customers":33},{"m":"2024-09","arr":1194600,"customers":32},{"m":"2024-10","arr":1236600,"customers":33},{"m":"2024-11","arr":1233000,"customers":34},{"m":"2024-12","arr":1257000,"customers":34},{"m":"2025-01","arr":1351800,"customers":36},{"m":"2025-02","arr":1362600,"customers":36},{"m":"2025-03","arr":1373400,"customers":36},{"m":"2025-04","arr":1355400,"customers":36},{"m":"2025-05","arr":1392600,"customers":37},{"m":"2025-06","arr":1392600,"customers":37},{"m":"2025-07","arr":1384200,"customers":37},{"m":"2025-08","arr":1395000,"customers":37},{"m":"2025-09","arr":1449000,"customers":38},{"m":"2025-10","arr":1422600,"customers":38},{"m":"2025-11","arr":1494600,"customers":39},{"m":"2025-12","arr":1494600,"customers":39}],"bridge":[{"label":"2024 profit","value":102150.4},{"label":"More sales","value":263900},{"label":"Running the service","value":-126978.52},{"label":"Sales & marketing","value":-137710},{"label":"Building the product","value":-37344},{"label":"Admin & premises","value":-10500},{"label":"Depreciation, interest & tax","value":11695.8},{"label":"2025 profit","value":65213.6800000001}],"bench":[{"group":"Profitability (% of revenue)"},{"measure":"Gross margin","fy24":0.774106874107001,"fy25":0.729895202467677,"typical":0.76,"range":"Healthy 75–85%; under $5M ARR median 72% (software only)","verdict":"Weaker than typical","meaning":"Above peers in 2024 (77.4%); now below the all-size median, though in line with companies under $5M ARR.","source":"Aleph × Benchmarkit, 2026 SaaS & AI Performance Benchmarks (FY2025 data, 342 companies)"},{"measure":"Hosting and data","fy24":0.124543578345769,"fy25":0.175100085318632,"typical":0.08,"range":"Hosting 5% + DevOps 3–4% of ARR","verdict":"Weaker than typical","meaning":"About twice the typical share – the single biggest gap to peers.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"measure":"Sales","fy24":0.124638831560565,"fy25":0.148605368510862,"typical":0.15,"range":"12% for $3–5M ARR companies","verdict":"In line","meaning":"In line: the 2025 increase brought a lean sales budget up to a normal level.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"measure":"Marketing","fy24":0.0559930147642483,"fy25":0.0911202992715101,"typical":0.08,"range":"8% for $3–5M ARR companies","verdict":"In line","meaning":"In line.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"measure":"Product and engineering (R&D)","fy24":0.246067629782505,"fy25":0.227958259499902,"typical":0.22,"range":"24% for $3–5M ARR companies","verdict":"In line","meaning":"In line. Possible R&D tax relief – see the questions on 'Key observations'.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"measure":"General and admin (excl. depreciation)","fy24":0.223749801555803,"fy25":0.191888166962,"typical":0.15,"range":"Falls with scale","verdict":"Weaker than typical","meaning":"Above typical, mostly because Northline is small: see 'revenue needed' below.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"measure":"Total costs (cost of sales + overheads + depreciation)","fy24":0.892594983330687,"fy25":0.948312449957341,"typical":0.96,"range":"Bootstrapped 96% of ARR; equity-backed 101%","verdict":"In line","meaning":"A typical profitable, self-funded SaaS business – slim margin, not loss-making.","source":"SaaS Capital, 2026 Spending Benchmarks for Private B2B SaaS Companies (1,000+ companies, Mar 2026)"},{"group":"Growth and customers"},{"measure":"ARR growth","fy24":null,"fy25":0.189021479713604,"typical":0.25,"range":"All sizes 22%; top quartile at ~$2M ARR ≈ 50%; UK (HSBC) 22%","verdict":"Weaker than typical","meaning":"Below the median for its size (25%), close to the all-size median (22%).","source":"SaaS Capital, Research Brief 34: Private SaaS Company Growth Rates (2025 data, published 2026)"},{"measure":"Gross revenue retention (Dec-24 customers, excl. upsell)","fy24":"n/a","fy25":0.967541766109785,"typical":0.91,"range":"$50–100k ACV: 90%; all ACVs (Benchmarkit): 84%","verdict":"Better than typical","meaning":"A real strength: customers stay.","source":"SaaS Capital, 2025 B2B SaaS Retention Benchmarks (median for ACV $25k–$50k)"},{"measure":"Net revenue retention (incl. upsell and price rises)","fy24":"n/a","fy25":0.967541766109785,"typical":1.02,"range":"Top quartile 111%","verdict":"Weaker than typical","meaning":"Below typical only because existing customers never pay more.","source":"SaaS Capital, 2025 B2B SaaS Retention Benchmarks (median for ACV $25k–$50k)"},{"measure":"Growth from existing customers (NRR – GRR)","fy24":"n/a","fy25":0,"typical":0.11,"range":"Benchmarkit all ACVs: 18 points","verdict":"Weaker than typical","meaning":"Zero: no price rises or upsells in two years.","source":"SaaS Capital, 2025 B2B SaaS Retention Benchmarks (median for ACV $25k–$50k)"},{"measure":"Rule of 40 (revenue growth % + EBITDA margin %)","fy24":null,"fy25":0.279800803095606,"typical":0.25,"range":"Top quartile 43%; matters most above $20M ARR","verdict":"Better than typical","meaning":"Slightly above the median. Below $20M ARR, growth matters more than this score.","source":"Aleph × Benchmarkit, 2026 SaaS & AI Performance Benchmarks (FY2025 data, 342 companies)"},{"group":"Sales efficiency and cash"},{"measure":"CAC payback (months of gross profit to recover S&M spend)","fy24":13.9983132028003,"fy25":21.5707631705133,"typical":22,"range":"Middle half 13–26 months ($25k–$50k ACV)","verdict":"In line","meaning":"Better than typical in 2024 (14 months); typical now.","source":"Benchmarkit, 2025 B2B SaaS Performance Metrics (148 companies, by ACV)"},{"measure":"Days to get paid (debtor days)","fy24":34.2313139260425,"fy25":71.1784154709919,"typical":29.3,"range":"Paid on average 8.6 days after due date","verdict":"Weaker than typical","meaning":"More than twice as long as a typical UK small business.","source":"Xero Small Business Insights, UK small businesses, 2025 average"}],"sources":[{"name":"SaaS Capital spending","url":"https://www.saas-capital.com/blog-posts/spending-benchmarks-for-private-b2b-saas-companies/"},{"name":"SaaS Capital growth","url":"https://www.saas-capital.com/wp-content/uploads/2026/07/RB34WS1-2026-B2B-Benchmarking-Private-SaaS-Company-Growth-Rates.pdf"},{"name":"SaaS Capital retention","url":"https://www.saas-capital.com/research/saas-retention-benchmarks-for-private-b2b-companies/"},{"name":"Aleph × Benchmarkit gross margin and Rule of 40","url":"https://www.getaleph.com/answers/saas-gross-margin-2026"},{"name":"HSBC Innovation Banking UK SaaS benchmarks (UK growth 22%, churn 13% in 2025)","url":"https://www.hsbcinnovationbanking.com/en/resources/saas-sector-benchmarks-report"},{"name":"Xero Small Business Insights, UK payment times","url":"https://www.xero.com/uk/guides/uk-smb-payment-speed-trends/"},{"name":"Benchmarkit, 2025 B2B SaaS Performance Metrics (CAC payback by ACV)","url":"https://www.benchmarkit.ai/2025benchmarks"},{"name":"Ebsta × Pavilion, GTM Benchmarks Report 2025 (91-day new-business cycle; expansion 2.5x easier)","url":"https://benchmarks.ebsta.com"},{"name":"Bridge Group, State of Sales 2026 (AE ramp 6.2 months)","url":"https://blog.bridgegroupinc.com/2026-ae-compensation-quota-ai-metrics"},{"name":"Flexera, 2026 State of the Cloud (29% of cloud spend wasted)","url":"https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows"},{"name":"Department for Business and Trade, large businesses' payment practices 2025 (32 days)","url":"https://www.gov.uk/government/statistics/large-businesses-payment-practices-and-performance-statistics-2025/large-businesses-payment-practices-and-performance-statistics-2025-commentary"},{"name":"Late payment interest and compensation (GOV.UK)","url":"https://www.gov.uk/late-commercial-payments-interest-debt-recovery"},{"name":"Commercial Payments Bill overview (introduced May 2026)","url":"https://www.gov.uk/government/publications/commercial-payments-bill-factsheets/commercial-payments-bill-overview"},{"name":"HMRC, merged R&D scheme and ERIS","url":"https://www.gov.uk/guidance/research-and-development-rd-tax-relief-the-merged-scheme-and-enhanced-rd-intensive-support"}],"upside":[{"label":"Hosting back to its 2024 share of revenue (12.5%)","value":77032.9496745515},{"label":"Annual price rise on existing contracts (enter %)","value":74730},{"label":"Combined profit upside (hosting + price rise)","value":151762.949674552},{"label":"FY2025 EBITDA, for comparison","value":107151.32},{"label":"One-off cash released if debtor days fall to (enter days)","value":137963.835616438}],"funnel":[{"label":"Leads created","fy24":105,"fy25":143,"meaning":"New enquiries logged in Tubspot, duplicates removed"},{"label":"Leads that got a sales call","fy24":75,"fy25":99,"meaning":"Leads someone actually spoke to"},{"label":"% of leads called","fy24":0.714285714285714,"fy25":0.692307692307692,"meaning":"Share of leads that got a call: higher is better"},{"label":"Became an opportunity","fy24":36,"fy25":55,"meaning":"Leads with a real chance of buying"},{"label":"Lead → opportunity %","fy24":0.342857142857143,"fy25":0.384615384615385,"meaning":"Share of leads that became an opportunity"},{"label":"Won","fy24":11,"fy25":18,"meaning":"Marked 'won' in Tubspot (see the check below)"},{"label":"Lost","fy24":21,"fy25":27,"meaning":"Marked 'lost' in Tubspot"},{"label":"Still open","fy24":4,"fy25":10,"meaning":"Not yet won or lost"},{"label":"Win rate (won ÷ won + lost)","fy24":0.34375,"fy25":0.4,"meaning":"Of the deals decided, the share we won"},{"label":"Lead → won %","fy24":0.104761904761905,"fy25":0.125874125874126,"meaning":"Out of every 100 leads, how many were won"},{"label":"Won order value (cleaned)","fy24":249000,"fy25":338000,"meaning":"Value of won deals, cleaned (see note below)"},{"label":"Average won deal (where value recorded)","fy24":24900,"fy25":24142.8571428571,"meaning":"Average value of a won deal"},{"label":"Sales + marketing cost (P&L)","fy24":227560,"fy25":365270,"meaning":"What sales and marketing cost (from the P&L)"},{"label":"Sales + marketing cost per won deal","fy24":20687.2727272727,"fy25":20292.7777777778,"meaning":"What it cost to win each deal"},{"label":"Marketing cost per lead","fy24":671.809523809524,"fy25":970.909090909091,"meaning":"What each new lead cost in marketing"}],"by_source":[{"name":"Inbound","leads24":47,"won24":5,"rate24":0.106382978723404,"value24":88000,"leads25":63,"won25":7,"rate25":0.111111111111111,"value25":101000},{"name":"Outbound","leads24":32,"won24":4,"rate24":0.125,"value24":123000,"leads25":42,"won25":8,"rate25":0.19047619047619,"value25":170000},{"name":"Event","leads24":17,"won24":2,"rate24":0.117647058823529,"value24":38000,"leads25":25,"won25":2,"rate25":0.08,"value25":33000},{"name":"Partner","leads24":9,"won24":0,"rate24":0,"value24":0,"leads25":13,"won25":1,"rate25":0.0769230769230769,"value25":34000},{"name":"Total","leads24":105,"won24":11,"rate24":0.104761904761905,"value24":249000,"leads25":143,"won25":18,"rate25":0.125874125874126,"value25":338000}],"by_person":[{"name":"Tom Ellison","leads24":19,"won24":4,"rate24":0.210526315789474,"value24":121000,"leads25":48,"won25":8,"rate25":0.166666666666667,"value25":115000},{"name":"Marcus Reid","leads24":33,"won24":5,"rate24":0.151515151515152,"value24":85000,"leads25":37,"won25":4,"rate25":0.108108108108108,"value25":96000},{"name":"Priya Shah","leads24":32,"won24":2,"rate24":0.0625,"value24":43000,"leads25":30,"won25":4,"rate25":0.133333333333333,"value25":96000},{"name":"Helen Okonkwo","leads24":21,"won24":0,"rate24":0,"value24":0,"leads25":28,"won25":2,"rate25":0.0714285714285714,"value25":31000},{"name":"Total","leads24":105,"won24":11,"rate24":0.104761904761905,"value24":249000,"leads25":143,"won25":18,"rate25":0.125874125874126,"value25":338000}],"lost":[{"reason":"No budget","fy24":4,"fy25":5},{"reason":"Price / too expensive","fy24":3,"fy25":5},{"reason":"Chose competitor","fy24":2,"fy25":4},{"reason":"Missing features","fy24":3,"fy25":3},{"reason":"Bad timing","fy24":2,"fy25":4},{"reason":"Went quiet","fy24":5,"fy25":2},{"reason":"Not recorded","fy24":2,"fy25":4},{"reason":"Total lost","fy24":21,"fy25":27}],"pipeline":[{"label":"Open opportunities","deals":14,"value":397240},{"label":"…of which past their expected close date","deals":11,"value":304550},{"label":"…of which still current","deals":3,"value":92690},{"label":"Leads never called (both years)","deals":74,"value":null},{"label":"…of which became an opportunity","deals":3,"value":null}],"won_check":[{"label":"Deals marked 'won', 2024–25","deals":29,"value":587000},{"label":"…became a new paying customer","deals":0,"value":0},{"label":"…were already paying before the deal was logged","deals":17,"value":295000},{"label":"…never invoiced","deals":12,"value":292000},{"label":"New paying customers in Zero since Feb 2024","deals":15,"value":null},{"label":"…not in Tubspot at all","deals":11,"value":null},{"label":"…added to Tubspot only after they started paying","deals":4,"value":null},{"label":"…came through Tubspot","deals":0,"value":null}],"forecast":{"rows":[{"label":"Turnover","plain":"Total sales (money in)","fy25":1523700,"a":1842881.16367677,"b":1842881.16367677},{"label":"Cost of sales","plain":"Total cost of running the service","fy25":411558.68,"a":551882.394599143,"b":322512.887693285},{"label":"Gross profit","plain":"Left after running the service","fy25":1112141.32,"a":1290998.76907763,"b":1520368.27598349},{"label":"Total operating expenses","plain":"Total cost of running the business","fy25":1004990,"a":1215512.98856961,"b":1103158.55810446},{"label":"EBITDA","plain":"Profit from trading, before depreciation, interest and tax","fy25":107151.32,"a":75485.7805080169,"b":417209.717879029},{"label":"Profit before taxation","plain":"Profit before tax","fy25":86951.5800000001,"a":56086.0405080169,"b":397809.977879029},{"label":"Profit for the financial year","plain":"What the business kept (profit after tax)","fy25":65213.6800000001,"a":44973.2397733924,"b":298357.483409271}],"cash":[{"label":"Cash at 31 Dec 2025","plain":"Where you start","a":465352.98,"b":465352.98},{"label":"+ EBITDA","plain":"Profit from trading","a":75485.7805080169,"b":417209.717879029},{"label":"− Corporation tax paid","plain":"The 2025 bill, due 1 Oct 2026","a":-21737.9,"b":-21737.9},{"label":"− Interest paid, + interest received","plain":null,"a":8995.26,"b":8995.26},{"label":"− Computers bought","plain":"As in 2025","a":-22000,"b":-22000},{"label":"− Loan repaid","plain":"As in 2025","a":-20000,"b":-20000},{"label":"± Change in money customers owe you","plain":"Days customers take to pay (yellow)","a":-56134.885912933,"b":344826.063062848},{"label":"Estimated cash at 31 Dec 2026","plain":null,"a":429961.234595084,"b":1172646.12094188}],"text":{"profit":"If sales grow 20.9% again and every cost keeps its 2025 share, 2026 profit after tax would be about £45k. Bring costs to typical levels and it's about £298k: £253k more, from the same sales. That extra profit is what pays for growth: a stronger cash buffer, more product work, or the next hire, without borrowing.","cash":"Doing both (costs in line and automatic collection) could leave about £1,173k in the bank at the end of 2026, against about £430k if nothing changes.","sales_check":"Version A needs about £230k of sales on top of today's run-rate. In 2025 the business found £164k on top of its run-rate at the end of 2024, so version A is a stretch: treat its sales as optimistic.","method":"Version A uses the hosting run-rate (December 2025's bill × 12, plus the £500-a-month rise), which is why hosting grows faster than sales if nothing changes. This is an estimate to guide decisions, not a budget: we'd turn it into a month-by-month budget with you."},"check":[{"label":"Subscriptions at 31 Dec 2025 × 12 (ARR)","plain":"Today's subscriptions for a full year","value":1494600},{"label":"+ Professional services, as in 2025","plain":null,"value":118000},{"label":"Already locked in (run-rate)","plain":"If no one joins, leaves or pays more","value":1612600},{"label":"Version A sales","plain":"Grows at 2025's rate","value":1842881.16367677},{"label":"Gap to find in 2026","plain":"New customers, upsell or price rises","value":230281.163676774},{"label":"For comparison: 2025 sales above the Dec 2024 run-rate","plain":"What 2025 actually found","value":163700}]}}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("report-data").textContent);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const NS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ---------- formats ---------- */
+const nf = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
+const isNum = v => typeof v === "number" && isFinite(v);
+const gbp = v => (v < 0 ? "−" : "") + "£" + nf.format(Math.abs(v));
+const gbpk = v => { const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1e6 ? s + "£" + (a / 1e6).toFixed(2) + "m" : a >= 1e3 ? s + "£" + Math.round(a / 1e3) + "k" : s + "£" + Math.round(a); };
+const signk = v => (v > 0 ? "+" : "") + gbpk(v);
+const acct = v => !isNum(v) ? (v ?? "") : Math.round(v) === 0 ? "–" : v < 0 ? "(" + nf.format(Math.abs(v)) + ")" : nf.format(v);
+const pct = (v, d = 1) => isNum(v) ? (v * 100).toFixed(d) + "%" : (v ?? "");
+const spct = (v, d = 0) => isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%" : "";
+const pts = v => isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(1) + " pts" : "";
+const axisGbp = v => v === 0 ? "£0" : Math.abs(v) >= 1e6 ? "£" + (v / 1e6).toFixed(1) + "m" : "£" + Math.round(v / 1e3) + "k";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const mon = m => MON[+m.slice(5, 7) - 1] + " " + m.slice(2, 4);
+const monLong = m => MONL[+m.slice(5, 7) - 1] + " " + m.slice(0, 4);
+const sentenceCase = s => { const w = s.split(" ").map(x => /^\(?(ARR|MRR|CAC|GRR|NRR)\)?$/.test(x) ? x : x.toLowerCase()).join(" "); return w.charAt(0).toUpperCase() + w.slice(1); };
+const find = (arr, test) => arr.find(r => test.test(r.label ?? r.measure ?? ""));
+
+/* ---------- small DOM helpers ---------- */
+function table(host, head, rows, opt = {}) {
+  const t = el("table"), th = el("thead"), tr = el("tr");
+  head.forEach((h, i) => { const c = el("th", opt.leftCols?.includes(i) ? "l" : null, h); tr.appendChild(c); });
+  th.appendChild(tr); t.appendChild(th);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const row = el("tr", r.cls || null);
+    r.cells.forEach((v, i) => row.appendChild(el("td", opt.wrapCols?.includes(i) ? "wrap" : opt.leftCols?.includes(i) ? "l" : null, v)));
+    tb.appendChild(row);
+  });
+  t.appendChild(tb); host.appendChild(t); return t;
+}
+function numbers(host, head, rows) {
+  const d = el("details", "numbers"); d.appendChild(el("summary", null, "Show the numbers"));
+  const w = el("div", "tw"); table(w, head, rows.map(c => ({ cells: c }))); d.appendChild(w); host.appendChild(d);
+}
+function legend(host, items, kind) {
+  const lg = el("div", "legend");
+  items.forEach(s => { const it = el("span", "lg"), k = el("i", "key " + kind); k.style.background = s.color; it.append(k, document.createTextNode(s.name)); lg.appendChild(it); });
+  host.appendChild(lg);
+}
+function frame(host) {
+  const wrap = el("div", "chart"), box = el("div", "plot"), tip = el("div", "tip");
+  box.appendChild(tip); wrap.appendChild(box); host.appendChild(wrap);
+  return { wrap, box, tip };
+}
+function tipShow(tip, box, x, y, head, rows) {
+  tip.replaceChildren(el("div", "tip-h", head));
+  rows.forEach(r => { const row = el("div", "tip-r"), k = el("i", "key line"); k.style.background = r.color; row.append(k, el("b", null, r.value), el("span", null, r.name || "")); tip.appendChild(row); });
+  tip.style.display = "block";
+  const W = box.clientWidth, tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, x + 14 + tw > W ? x - tw - 14 : x + 14) + "px";
+  tip.style.top = Math.max(0, y) + "px";
+}
+function lazy(box, draw) {   // draw when first seen (with animation), redraw on width change
+  let drawn = false, lastW = 0;
+  const io = new IntersectionObserver(es => { if (!drawn && es.some(e => e.isIntersecting)) { drawn = true; lastW = box.clientWidth; draw(!reduced); io.disconnect(); } }, { threshold: 0.2 });
+  io.observe(box);
+  new ResizeObserver(() => { if (drawn && Math.abs(box.clientWidth - lastW) > 4) { lastW = box.clientWidth; draw(false); } }).observe(box);
+}
+function niceTicks(min, max, count = 4) {
+  if (max === min) max = min + 1;
+  const raw = (max - min) / count, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+  const step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+  const out = []; for (let v = Math.floor(min / step) * step; v <= Math.ceil(max / step) * step + step / 2; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function grow(node, from, to, attr) {   // simple bar growth animation
+  node.setAttribute(attr, from);
+  requestAnimationFrame(() => { node.style.transition = "all .9s cubic-bezier(.2,.7,.2,1)"; requestAnimationFrame(() => node.setAttribute(attr, to)); });
+}
+
+/* ---------- line chart (crosshair + tooltip, end labels) ---------- */
+function lineChart(host, cfg) {
+  if (cfg.series.length > 1) legend(host, cfg.series, "line");
+  const { box, tip } = frame(host);
+  let svg = null;
+  function draw(anim) {
+    svg?.remove();
+    const W = box.clientWidth, H = cfg.height || (W < 560 ? 230 : 280), n = cfg.labels.length, endLab = W >= 520;
+    const m = { l: 48, r: endLab ? 92 : 14, t: 24, b: 28 };
+    const all = cfg.series.flatMap(s => s.values), ticks = niceTicks(Math.min(0, ...all), Math.max(...all), 4);
+    const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+    const X = i => m.l + (W - m.l - m.r) * i / (n - 1), Y = v => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
+    svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.title });
+    box.insertBefore(svg, tip);
+    ticks.forEach(t => { sv("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg); sv("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = cfg.axis(t); });
+    const every = W < 560 ? 6 : 3;
+    cfg.labels.forEach((lab, i) => { if (i % every === 0) sv("text", { x: X(i), y: H - 6, "text-anchor": "middle", class: "tick" }, svg).textContent = mon(lab); });
+    if (cfg.annotate) { const a = cfg.annotate, ax = X(a.i); sv("line", { x1: ax, x2: ax, y1: m.t - 4, y2: H - m.b, class: "anno" }, svg); sv("text", { x: ax + (ax > W * 0.6 ? -6 : 6), y: m.t - 10, "text-anchor": ax > W * 0.6 ? "end" : "start", class: "anno-t" }, svg).textContent = a.text; }
+    cfg.series.forEach(s => {
+      const d = s.values.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1)).join("");
+      if (cfg.area) sv("path", { d: d + `L${X(n - 1)},${Y(y0)}L${X(0)},${Y(y0)}Z`, fill: s.color, "fill-opacity": 0.1 }, svg);
+      const p = sv("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      if (anim) { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = "stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)"; p.style.strokeDashoffset = 0; }
+      sv("circle", { cx: X(n - 1), cy: Y(s.values[n - 1]), r: 4, fill: s.color, stroke: css("--card"), "stroke-width": 2 }, svg);
+    });
+    if (endLab) {
+      const ys = cfg.series.map(s => Y(s.values[n - 1]));
+      if (ys.every((y, i) => ys.every((z, j) => i === j || Math.abs(y - z) >= 30)))
+        cfg.series.forEach((s, k) => { sv("text", { x: X(n - 1) + 10, y: ys[k] - 1, class: "end-v" }, svg).textContent = cfg.fmtShort(s.values[n - 1]); sv("text", { x: X(n - 1) + 10, y: ys[k] + 14, class: "end-n" }, svg).textContent = s.short || s.name; });
+    }
+    const ch = sv("line", { y1: m.t, y2: H - m.b, class: "cross", visibility: "hidden" }, svg);
+    const dots = cfg.series.map(s => sv("circle", { r: 4.5, fill: s.color, stroke: css("--card"), "stroke-width": 2, visibility: "hidden" }, svg));
+    const hit = sv("rect", { x: m.l - 6, y: m.t, width: W - m.l - m.r + 12, height: H - m.t - m.b, fill: "transparent", tabindex: 0, class: "hit", "aria-label": cfg.title + ": use arrow keys to read each month" }, svg);
+    let cur = n - 1;
+    const show = i => {
+      cur = i; ch.setAttribute("x1", X(i)); ch.setAttribute("x2", X(i)); ch.setAttribute("visibility", "visible");
+      dots.forEach((dt, k) => { dt.setAttribute("cx", X(i)); dt.setAttribute("cy", Y(cfg.series[k].values[i])); dt.setAttribute("visibility", "visible"); });
+      tipShow(tip, box, X(i), m.t, monLong(cfg.labels[i]), cfg.series.map(s => ({ color: s.color, value: cfg.fmt(s.values[i]), name: s.name })));
+    };
+    const hide = () => { ch.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); tip.style.display = "none"; };
+    hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); show(Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - m.l) / (W - m.l - m.r) * (n - 1))))); });
+    hit.addEventListener("pointerleave", hide); hit.addEventListener("blur", hide); hit.addEventListener("focus", () => show(cur));
+    hit.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(Math.max(0, Math.min(n - 1, cur + (e.key === "ArrowLeft" ? -1 : 1)))); } });
+  }
+  lazy(box, draw);
+  numbers(host, ["Month", ...cfg.series.map(s => s.name)], cfg.labels.map((l, i) => [monLong(l), ...cfg.series.map(s => cfg.fmt(s.values[i]))]));
+}
+
+/* ---------- waterfall (profit bridge) ---------- */
+// split text into lines of at most max characters, on spaces
+const wrapWords = (text, max) => text.split(" ").reduce((ls, w) => { const cur = ls[ls.length - 1]; if (cur && (cur + " " + w).length > max) ls.push(w); else ls[ls.length - 1] = (cur + " " + w).trim(); return ls; }, [""]);
+function waterfall(host, steps) {
+  const { box, tip } = frame(host);
+  let svg = null;
+  function draw(anim) {
+    svg?.remove();
+    const W = box.clientWidth, narrow = W < 620, n = steps.length;
+    let run = 0;
+    const segs = steps.map((s, i) => { const total = i === 0 || i === n - 1; const a = total ? 0 : run, b = total ? s.value : run + s.value; run = total ? s.value : b; return { ...s, a, b, total }; });
+    const colorOf = s => s.total ? css("--s1") : s.value >= 0 ? css("--good") : css("--bad");
+    const valOf = s => s.total ? gbpk(s.value) : signk(s.value);
+    const bind = (r, s, color, x, y) => {
+      const on = () => tipShow(tip, box, x, Math.max(0, y), s.label, [{ color, value: s.total ? gbp(s.value) : (s.value >= 0 ? "+" : "") + gbp(s.value), name: s.total ? "profit after tax" : "running total " + gbpk(s.b) }]);
+      r.addEventListener("pointerenter", on); r.addEventListener("focus", on);
+      r.addEventListener("pointerleave", () => tip.style.display = "none"); r.addEventListener("blur", () => tip.style.display = "none");
+    };
+    const mx = Math.max(...segs.map(s => Math.max(s.a, s.b)));
+    if (W < 520) {  // phones: one row per step, so labels and values never collide
+      const rowH = 32, bh = 18, m = { l: 108, r: 58 }, H = n * rowH + 4, X = v => m.l + (W - m.l - m.r) * v / mx;
+      svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Profit bridge from 2024 to 2025" });
+      box.style.minHeight = H + "px"; box.insertBefore(svg, tip);
+      segs.forEach((s, i) => {
+        const y = i * rowH + 7, x0 = X(Math.min(s.a, s.b)), w = Math.max(2, Math.abs(X(s.b) - X(s.a))), color = colorOf(s);
+        sv("text", { x: 0, y: y + 13, class: "lab" }, svg).textContent = s.short;
+        const r = sv("rect", { x: x0, y, width: w, height: bh, rx: 4, fill: color, class: "bar", tabindex: 0, "aria-label": `${s.label}: ${valOf(s)}` }, svg);
+        if (anim) { r.style.transformOrigin = `${s.total || s.value >= 0 ? x0 : x0 + w}px 0`; r.style.transform = "scaleX(0)"; r.getBoundingClientRect(); r.style.transition = `transform .8s ${i * 0.07}s cubic-bezier(.2,.7,.2,1)`; r.style.transform = "scaleX(1)"; }
+        if (i < n - 1) sv("line", { x1: X(s.b), x2: X(s.b), y1: y + bh, y2: y + rowH, class: "conn" }, svg);
+        sv("text", { x: x0 + w + 6, y: y + 13, class: "val" }, svg).textContent = valOf(s);
+        bind(r, s, color, x0 + w, y - 60);
+      });
+      sv("line", { x1: m.l, x2: m.l, y1: 0, y2: H, class: "base" }, svg);
+      return;
+    }
+    const H = narrow ? 300 : 340, m = { l: 48, r: 8, t: 30, b: narrow ? 46 : 54 };
+    const ticks = niceTicks(0, mx, 4), y1 = ticks[ticks.length - 1];
+    const band = (W - m.l - m.r) / n, bw = Math.min(24, band * 0.62);
+    const X = i => m.l + band * i + band / 2, Y = v => m.t + (H - m.t - m.b) * (1 - v / y1);
+    svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Profit bridge from 2024 to 2025" });
+    box.style.minHeight = ""; box.insertBefore(svg, tip);
+    ticks.forEach(t => { sv("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), class: "grid" }, svg); sv("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", class: "tick" }, svg).textContent = axisGbp(t); });
+    segs.forEach((s, i) => {
+      const top = Math.min(Y(s.a), Y(s.b)), h = Math.max(2, Math.abs(Y(s.a) - Y(s.b))), color = colorOf(s);
+      const r = sv("rect", { x: X(i) - bw / 2, y: top, width: bw, height: h, rx: 4, fill: color, class: "bar", tabindex: 0, "aria-label": `${s.label}: ${valOf(s)}` }, svg);
+      if (anim) { r.style.transformOrigin = `${X(i)}px ${s.total || s.value >= 0 ? top + h : top}px`; r.style.transform = "scaleY(0)"; r.getBoundingClientRect(); r.style.transition = `transform .8s ${i * 0.07}s cubic-bezier(.2,.7,.2,1)`; r.style.transform = "scaleY(1)"; }
+      if (i < n - 1) sv("line", { x1: X(i) + bw / 2, x2: X(i + 1) - bw / 2, y1: Y(s.b), y2: Y(s.b), class: "conn" }, svg);
+      sv("text", { x: X(i), y: top - 8, "text-anchor": "middle", class: "val" }, svg).textContent = valOf(s);
+      const t = sv("text", { x: X(i), y: H - m.b + 18, "text-anchor": "middle", class: narrow ? "tick" : "lab" }, svg);
+      wrapWords(narrow ? s.short : s.label, narrow ? 9 : 14).slice(0, 3).forEach((ln, k) => { sv("tspan", { x: X(i), dy: k ? 15 : 0 }, t).textContent = ln; });
+      bind(r, s, color, X(i), top - 70);
+    });
+    sv("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), class: "base" }, svg);
+  }
+  lazy(box, draw);
+  numbers(host, ["Step", "£", "Running total"], (() => { let run = 0; return steps.map((s, i) => { run = i === 0 || i === steps.length - 1 ? s.value : run + s.value; return [s.label, i === 0 || i === steps.length - 1 ? gbp(s.value) : (s.value >= 0 ? "+" : "") + gbp(s.value), gbp(run)]; }); })());
+}
+
+/* ---------- horizontal bars (grouped by category) ---------- */
+function hbars(host, cfg) {
+  if (cfg.series.length > 1) legend(host, cfg.series, "box");
+  const { box, tip } = frame(host);
+  let svg = null;
+  function draw(anim) {
+    svg?.remove();
+    const W = box.clientWidth, k = cfg.series.length, th = cfg.thick || (k > 1 ? 12 : 20), rowH = k * th + (k - 1) * 2 + 20;
+    const labW = Math.min(cfg.labelWidth || 150, W * 0.38), m = { l: labW, r: 64, t: 4, b: 4 }, H = m.t + m.b + cfg.cats.length * rowH;
+    const max = Math.max(...cfg.series.flatMap(s => s.values));
+    const X = v => m.l + (W - m.l - m.r) * v / max;
+    svg = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": cfg.title });
+    box.style.minHeight = H + "px"; box.insertBefore(svg, tip);
+    cfg.cats.forEach((c, ci) => {
+      const y0 = m.t + ci * rowH + 10;
+      const ls = wrapWords(c, Math.floor((labW - 8) / 6.8)).slice(0, 2), ly = y0 + (k * th + (k - 1) * 2) / 2 + 4 - (ls.length - 1) * 7;
+      const lt = sv("text", { x: 0, y: ly, class: "lab" }, svg); ls.forEach((ln, j) => { sv("tspan", { x: 0, dy: j ? 14 : 0 }, lt).textContent = ln; });
+      cfg.series.forEach((s, si) => {
+        const v = s.values[ci], y = y0 + si * (th + 2), w = Math.max(v > 0 ? 3 : 0, X(v) - m.l);
+        const color = s.colors ? s.colors[ci] : s.color;
+        const r = sv("path", { d: `M${m.l},${y}h${Math.max(0, w - 4)}a4,4 0 0 1 4,4v${th - 8}a4,4 0 0 1 -4,4h${-Math.max(0, w - 4)}z`, fill: color, class: "bar", tabindex: 0, "aria-label": `${c}, ${s.name}: ${cfg.fmt(v)}` }, svg);
+        if (w < 8) r.setAttribute("d", `M${m.l},${y}h${w}v${th}h${-w}z`);
+        if (anim) { r.style.transformOrigin = `${m.l}px 0`; r.style.transform = "scaleX(0)"; r.getBoundingClientRect(); r.style.transition = `transform .9s ${ci * 0.06}s cubic-bezier(.2,.7,.2,1)`; r.style.transform = "scaleX(1)"; }
+        sv("text", { x: m.l + w + 6, y: y + th / 2 + 4, class: "val" }, svg).textContent = cfg.fmt(v);
+        const on = () => tipShow(tip, box, m.l + w, y - 10, c, [{ color, value: cfg.fmt(v), name: s.name }]);
+        r.addEventListener("pointerenter", on); r.addEventListener("focus", on);
+        r.addEventListener("pointerleave", () => tip.style.display = "none"); r.addEventListener("blur", () => tip.style.display = "none");
+      });
+    });
+    sv("line", { x1: m.l, x2: m.l, y1: 0, y2: H, class: "base" }, svg);
+  }
+  lazy(box, draw);
+  if (!cfg.noTable) numbers(host, [cfg.catHead || "", ...cfg.series.map(s => s.name)], cfg.cats.map((c, i) => [c, ...cfg.series.map(s => cfg.fmt(s.values[i]))]));
+}
+
+/* ---------- tall segmented bar (one whole, split into parts) ---------- */
+function segbar(host, parts, fmt) {
+  const total = parts.reduce((a, p) => a + p.value, 0), bar = el("div", "seg");
+  bar.setAttribute("role", "img");
+  bar.setAttribute("aria-label", parts.map(p => `${p.name}: ${fmt(p)}`).join("; "));
+  parts.filter(p => p.value > 0).forEach(p => {
+    const d = el("div"); d.style.flex = `${p.value} 1 0`; d.style.background = p.color; d.style.color = textOn(p.color); d.title = `${p.name}: ${fmt(p)}`;
+    const s = el("span", null, Math.round(p.value / total * 100) + "%"); d.appendChild(s); bar.appendChild(d);
+  });
+  host.appendChild(bar);
+  requestAnimationFrame(() => bar.querySelectorAll("div").forEach(d => { if (d.scrollWidth > d.clientWidth + 1) d.firstChild.style.visibility = "hidden"; }));
+  const lg = el("div", "legend"); lg.style.flexDirection = "column"; lg.style.gap = "6px";
+  parts.forEach(p => { const it = el("span", "lg"), k = el("i", "key box"); k.style.background = p.value > 0 ? p.color : "transparent"; k.style.boxShadow = p.value > 0 ? "" : "inset 0 0 0 1.5px " + css("--mute"); it.append(k, el("b", null, fmt(p)), document.createTextNode(" " + p.name)); it.style.color = css("--ink"); lg.appendChild(it); });
+  host.appendChild(lg);
+}
+
+function textOn(hex) {   // white or near-black text inside a fill, by the fill's luminance
+  const n = parseInt(hex.replace("#", ""), 16), ch = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2] > 0.3 ? "#1c1c1a" : "#fff";
+}
+
+/* ---------- tiles ---------- */
+function tile(host, label, value, pill, note) {
+  const t = el("div", "card tile reveal");
+  t.append(el("div", "k", label), el("div", "v", value));
+  if (pill) { const p = el("span", "pill " + pill.cls, pill.text); t.appendChild(p); }
+  if (note) t.appendChild(el("div", "n", note));
+  host.appendChild(t); return t;
+}
+const deltaPill = (cur, prev, upIsGood, text) => {
+  const up = cur > prev, same = Math.abs(cur - prev) < 1e-9;
+  return { cls: same ? "neutral" : up === upIsGood ? "good" : "bad", text: (same ? "● " : up ? "▲ " : "▼ ") + text };
+};
+
+/* =========================================================== render */
+const P = Object.fromEntries(D.pl.map(r => [r.label, r]));
+const B = Object.fromEntries(D.bs.map(r => [r.label, r]));
+const M = Object.fromEntries(D.metrics.map(r => [r.label, r]));
+const C = { s1: css("--s1"), s2: css("--s2"), s3: css("--s3"), past: css("--past"), good: css("--good"), bad: css("--bad"), warn: css("--warn"), mute: css("--mute") };
+const rev = P["Total revenue"], np = P["Net profit"], cash = B["Cash at bank"], owed = B["Trade debtors"];
+const moved = v => v >= 0 ? "rose" : "fell";
+
+// hero
+$("#hero-eyebrow").textContent = `${D.company} · Year ended 31 December 2025`;
+$("#hero-title").textContent = rev.chg > 0 && np.chg < 0 ? "Growing fast. Keeping less." : "2025 at a glance.";
+$("#hero-lede").append(
+  `Sales ${rev.chg >= 0 ? "grew" : "fell"} `, el("b", null, spct(rev.pct).replace(/^[+−]/, "")), ` to ${gbpk(rev.fy25)}. Profit after tax ${moved(np.chg)} `, el("b", null, spct(np.pct).replace(/^[+−]/, "")),
+  ` to ${gbpk(np.fy25)}, and cash in the bank ${moved(cash.chg)} by `, el("b", null, gbpk(Math.abs(cash.chg))), ". Here's why, and what to do about it.");
+
+// six numbers
+D.six.forEach(s => {
+  const lowerBetter = /LOWER IS BETTER/i.test(s.label), up = s.delta.startsWith("▲"), good = up !== lowerBetter;
+  const label = sentenceCase(s.label.replace(/\s*\(LOWER IS BETTER\)/i, "")) + (lowerBetter ? " · lower is better" : "");
+  tile($("#six"), label, Number.isInteger(s.value) && s.value < 1000 ? String(s.value) : gbp(s.value), { cls: good ? "good" : "bad", text: s.delta }, s.note);
+});
+
+// observations
+D.observations.forEach((o, i) => {
+  const card = el("article", "card obs reveal"), head = el("div", "head"), right = el("div");
+  const urgent = /NOW/.test(o.urgency);
+  right.append(el("span", "pill " + (urgent ? "bad" : "warn"), (urgent ? "● " : "◐ ") + sentenceCase(o.urgency)), el("h3", null, o.title.replace(/^\d+\.\s*/, "")));
+  right.firstChild.style.marginBottom = "10px";
+  head.append(el("div", "num", String(i + 1)), right);
+  card.append(head, el("p", "worth", o.worth), el("p", "one", o.sentence));
+  const det = el("details", "more"); det.appendChild(el("summary", null, "Read the detail"));
+  const g = el("div", "detail");
+  const block = (title, body, cls) => { const b = el("div", cls); b.appendChild(el("h5", null, title)); b.appendChild(body); g.appendChild(b); };
+  const list = (items, cls) => { const ul = el("ul", cls); items.forEach(it => { const li = el("li", null, it.text); if (it.source) li.appendChild(el("span", "src", it.source)); ul.appendChild(li); }); return ul; };
+  block("What's going well", el("p", null, o.well));
+  block("What we found", el("p", null, o.found));
+  block("The proof, from your own books", list(o.proof), "wide");
+  block("Our reasoning, with research", list(o.reasoning));
+  block("What we recommend", list(o.recommend, "do"));
+  block("How sure are we?", el("p", null, o.sure), "wide");
+  det.appendChild(g); card.appendChild(det); $("#obs").appendChild(card);
+});
+
+// profit
+const cos = P["Total cost of sales"], opx = P["Total operating expenses"], gm = P["Gross margin %"];
+$("#profit-intro").textContent = `Sales added ${gbpk(D.bridge[1].value)}. Running the service and sales and marketing took most of it back. Gross margin went from ${pct(gm.fy24)} to ${pct(gm.fy25)}.`;
+const SHORT = ["2024", "Sales", "Service", "S&M", "Product", "Admin", "Dep., int., tax", "2025"];
+waterfall($("#bridge"), D.bridge.map((b, i) => ({ ...b, short: SHORT[i] || b.label })));
+table($("#pl"), ["", "FY2024", "FY2025", "Change £", "Change %", "% of sales 2025"],
+  D.pl.map(r => r.ratio
+    ? { cls: "ratio", cells: [r.label, pct(r.fy24), pct(r.fy25), pts(r.chg), "", ""] }
+    : { cls: r.total ? "total" : "", cells: [r.label, acct(r.fy24), acct(r.fy25), acct(r.chg), isNum(r.pct) ? spct(r.pct, 1) : "", pct(r.rev25)] }));
+
+// cash
+$("#cash-intro").textContent = `You made ${gbpk(np.fy25)} of profit, but cash went from ${gbpk(cash.fy24)} to ${gbpk(cash.fy25)}, because money owed by customers ${moved(owed.chg)} from ${gbpk(owed.fy24)} to ${gbpk(owed.fy25)}.`;
+const aug = D.monthly.findIndex(r => r.m === "2025-08");
+lineChart($("#cashchart"), {
+  title: "Cash in the bank vs money customers owe you", labels: D.monthly.map(r => r.m),
+  series: [{ name: "Cash in the bank", short: "Cash", color: C.s1, values: D.monthly.map(r => r.cash) },
+           { name: "Owed by customers", short: "Owed to you", color: C.s2, values: D.monthly.map(r => r.owed) }],
+  fmt: gbp, fmtShort: gbpk, axis: axisGbp, annotate: aug >= 0 ? { i: aug, text: "Aug 25: no collection run" } : null });
+table($("#cashbridge"), ["", "£"], D.cash_bridge.map((r, i) => ({ cls: i === D.cash_bridge.length - 1 ? "total" : "", cells: [r.label, acct(r.value)] })));
+table($("#bs"), ["", "2024", "2025", "Movement"], D.bs.map(r => ({ cls: r.total ? "total" : "", cells: [r.label, acct(r.fy24), acct(r.fy25), acct(r.chg)] })));
+lineChart($("#inout"), {
+  title: "Money in vs money out each month", labels: D.monthly.map(r => r.m),
+  series: [{ name: "Money in", short: "In", color: C.s1, values: D.monthly.map(r => r.in) },
+           { name: "Money out", short: "Out", color: C.s2, values: D.monthly.map(r => r.out) }],
+  fmt: gbp, fmtShort: gbpk, axis: axisGbp });
+
+// sales
+const F = Object.fromEntries(D.funnel.map(r => [r.label, r]));
+const leads = F["Leads created"], win = F["Win rate (won ÷ won + lost)"], won = F["Won"], newc = M["New subscription customers in year"];
+$("#sales-intro").textContent = `Leads ${moved(leads.fy25 - leads.fy24)} from ${leads.fy24} to ${leads.fy25} and the win rate improved, but new paying customers in Zero went from ${newc.fy24} to ${newc.fy25}.`;
+tile($("#salestiles"), "Leads created", String(leads.fy25), deltaPill(leads.fy25, leads.fy24, true, spct(leads.fy25 / leads.fy24 - 1) + " on 2024"), `2024: ${leads.fy24}`);
+tile($("#salestiles"), "Win rate of decided deals", pct(win.fy25, 0), deltaPill(win.fy25, win.fy24, true, pts(win.fy25 - win.fy24)), `2024: ${pct(win.fy24, 0)}`);
+tile($("#salestiles"), "Deals marked 'won' in Tubspot", String(won.fy25), deltaPill(won.fy25, won.fy24, true, `${won.fy25 - won.fy24 >= 0 ? "+" : ""}${won.fy25 - won.fy24} on 2024`), `2024: ${won.fy24}`);
+tile($("#salestiles"), "New paying customers in Zero", String(newc.fy25), deltaPill(newc.fy25, newc.fy24, true, `${newc.fy25 - newc.fy24 >= 0 ? "+" : ""}${newc.fy25 - newc.fy24} on 2024`), `2024: ${newc.fy24}`);
+const stages = [["Leads created", "Leads"], ["Leads that got a sales call", "Got a sales call"], ["Became an opportunity", "Opportunity"], ["Won", "Won"]];
+hbars($("#funnel"), { title: "Sales funnel", catHead: "Stage", cats: stages.map(s => s[1]), labelWidth: 130,
+  series: [{ name: "2024", color: C.past, values: stages.map(s => F[s[0]].fy24) }, { name: "2025", color: C.s1, values: stages.map(s => F[s[0]].fy25) }], fmt: v => nf.format(v) });
+const W0 = D.won_check;
+$("#won-sub").textContent = `All ${W0[0].deals} deals marked 'won' in 2024–25, checked one by one against your invoices.`;
+segbar($("#wonseg"), [
+  { name: W0[2].label.replace(/^…/, "").replace(/^were /, "Were "), value: W0[2].deals, money: W0[2].value, color: C.past },
+  { name: W0[3].label.replace(/^…/, "").replace(/^never/, "Never"), value: W0[3].deals, money: W0[3].value, color: C.s2 },
+  { name: W0[1].label.replace(/^…/, "").replace(/^became/, "Became"), value: W0[1].deals, money: W0[1].value, color: C.s1 }],
+  p => `${p.value} deals${p.money ? " · " + gbpk(p.money) : ""}`);
+const lostRows = D.lost.filter(r => !/^Total/.test(r.reason));
+hbars($("#lost"), { title: "Why deals were lost", catHead: "Reason", cats: lostRows.map(r => r.reason), labelWidth: 150,
+  series: [{ name: "2024", color: C.past, values: lostRows.map(r => r.fy24) }, { name: "2025", color: C.s1, values: lostRows.map(r => r.fy25) }], fmt: v => nf.format(v), thick: 9 });
+const salesTable = (host, rows, head) => table(host, [head, "Leads 24", "Won 24", "Rate 24", "Leads 25", "Won 25", "Rate 25", "Won £ 25"],
+  rows.map(r => ({ cls: r.name === "Total" ? "total" : "", cells: [r.name, r.leads24, r.won24, pct(r.rate24, 0), r.leads25, r.won25, pct(r.rate25, 0), acct(r.value25)] })));
+salesTable($("#bysource"), D.by_source, "Source");
+salesTable($("#byperson"), D.by_person, "Salesperson");
+table($("#pipeline"), ["", "Deals", "Estimated £"], D.pipeline.map(r => ({ cells: [r.label, r.deals ?? "", isNum(r.value) ? acct(r.value) : ""] })));
+
+// subscriptions
+const arrNow = D.mrr[D.mrr.length - 1], arrThen = D.mrr[11];
+const lostC = M["Customers lost in year"], endC = M["Subscription customers at year end"];
+$("#subs-intro").textContent = `Yearly subscription income ${moved(arrNow.arr - arrThen.arr)} from ${gbpk(arrThen.arr)} to ${gbpk(arrNow.arr)}. Only ${lostC.fy25} of ${endC.fy24} customers left in 2025, but no existing customer pays more than a year ago.`;
+lineChart($("#arr"), { title: "Yearly subscription income (ARR)", labels: D.mrr.map(r => r.m), series: [{ name: "ARR", color: C.s1, values: D.mrr.map(r => r.arr) }], fmt: gbp, fmtShort: gbpk, axis: axisGbp, area: true, height: 240 });
+lineChart($("#custs"), { title: "Paying customers", labels: D.mrr.map(r => r.m), series: [{ name: "Customers", color: C.s1, values: D.mrr.map(r => r.customers) }], fmt: v => String(v), fmtShort: v => String(v), axis: v => String(v), area: true, height: 240 });
+const benchOf = re => D.bench.find(b => b.measure && re.test(b.measure));
+const verdictPill = v => !v ? null : /Better/.test(v) ? { cls: "good", text: "▲ " + v } : /Weaker/.test(v) ? { cls: "warn", text: "▼ " + v } : { cls: "neutral", text: "● " + v };
+D.saas.forEach(r => {
+  const months = /months/.test(r.label), b = /GRR/.test(r.label) ? benchOf(/^Gross revenue retention/) : /NRR/.test(r.label) ? benchOf(/^Net revenue retention/)
+    : /Rule of 40/.test(r.label) ? benchOf(/^Rule of 40/) : /CAC/.test(r.label) ? benchOf(/^CAC payback/) : null;
+  const f = v => !isNum(v) ? "n/a" : months ? v.toFixed(1) + " months" : pct(v);
+  const note = b ? `Typical: ${months ? b.typical + " months" : pct(b.typical, 0)}. 2024: ${f(r.fy24)}` : `${lostC.fy25} of ${endC.fy24} customers left in 2025. 2024: ${f(r.fy24)}`;
+  tile($("#saas"), r.label.replace(/\s*\(months of gross profit\)/, " (months)"), f(r.fy25), b ? verdictPill(b.verdict) : { cls: r.fy25 < r.fy24 ? "good" : "bad", text: (r.fy25 < r.fy24 ? "▼ " : "▲ ") + pts(r.fy25 - r.fy24) }, note);
+});
+
+// how you compare
+const bfmt = (b, v, typical) => {
+  if (!isNum(v)) return v ?? "";
+  if (/CAC payback/.test(b.measure)) return (typical ? v.toFixed(0) : v.toFixed(1)) + " months";
+  if (/Days to get paid/.test(b.measure)) return Math.round(v) + " days";
+  if (/NRR – GRR/.test(b.measure)) return (v * 100).toFixed(0) + " pts";
+  return pct(v, typical ? 0 : 1);
+};
+const bt = el("table"), bth = el("thead"), bhr = el("tr");
+["Measure", "Northline 2025", "Typical", "Verdict", "What it means"].forEach((h, i) => bhr.appendChild(el("th", i === 0 || i >= 3 ? "l" : null, h)));
+bth.appendChild(bhr); bt.appendChild(bth);
+const bb = el("tbody");
+D.bench.forEach(b => {
+  const tr = el("tr");
+  if (b.group) { tr.className = "group"; const td = el("td", null, b.group); td.colSpan = 5; tr.appendChild(td); bb.appendChild(tr); return; }
+  tr.append(el("td", null, b.measure), el("td", null, bfmt(b, b.fy25)), el("td", null, bfmt(b, b.typical, true)));
+  const vp = verdictPill(b.verdict), td = el("td", "l"); td.appendChild(el("span", "pill " + vp.cls, vp.text)); tr.appendChild(td);
+  const m = el("td", "wrap", b.meaning); m.appendChild(el("div", "small", "Source: " + b.source)); tr.appendChild(m);
+  bb.appendChild(tr);
+});
+bt.appendChild(bb); $("#bench").appendChild(bt);
+
+// 2026 forecast
+const FCR = Object.fromEntries(D.forecast.rows.map(r => [r.label, r])), FCC = D.forecast.cash;
+const pat = FCR["Profit for the financial year"], endCash = FCC[FCC.length - 1];
+$("#fc-intro").textContent = D.forecast.text.profit;
+$("#fc-cash-sub").textContent = D.forecast.text.cash;
+$("#fc-method").textContent = D.forecast.text.method;
+const scen = ["2025 actual", "2026 A: if nothing changes", "2026 B: costs in line"], scol = [C.past, C.s2, C.s1];
+hbars($("#fcprofit"), { title: "Profit after tax", catHead: "Version", cats: scen, labelWidth: 170, series: [{ name: "Profit after tax", colors: scol, values: [pat.fy25, pat.a, pat.b] }], fmt: gbpk, thick: 22 });
+hbars($("#fccash"), { title: "Cash at 31 December", catHead: "Version", cats: [scen[0], scen[1], "2026 B + auto collection"], labelWidth: 170, series: [{ name: "Cash at 31 December", colors: scol, values: [FCC[0].a, endCash.a, endCash.b] }], fmt: gbpk, thick: 22 });
+table($("#fctable"), ["", "In plain English", "2025 actual", "2026 A", "2026 B"],
+  D.forecast.rows.map(r => ({ cls: /Gross profit|EBITDA|Profit/.test(r.label) ? "total" : "", cells: [r.label, r.plain || "", acct(r.fy25), acct(r.a), acct(r.b)] })), { wrapCols: [1], leftCols: [1] });
+$("#fc-check").textContent = "Sense check on sales: " + D.forecast.text.sales_check;
+
+// questions
+let qn = 0;
+D.questions.forEach(g => { $("#qs").appendChild(el("div", "qgroup", g.group)); const ol = el("ol", "q"); ol.start = qn + 1; ol.style.counterReset = "q " + qn; g.items.forEach(q => { ol.appendChild(el("li", null, q)); qn++; }); $("#qs").appendChild(ol); });
+
+// sources
+D.sources.forEach(s => { const li = el("li"), a = el("a", null, s.name); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); $("#sources").appendChild(li); });
+
+/* ---------- reveal on scroll + active nav ---------- */
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(n => rio.observe(n));
+const links = [...document.querySelectorAll("#navlinks a")];
+const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) a.parentNode.parentNode.scrollLeft = a.offsetLeft - 40; }); }), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(s => nio.observe(s));
+</script>
+</body>
+</html>
