@@ -1,11 +1,11 @@
 # Northline Software Ltd – FY2025 report
 
-A one-page, scroll-through version of the FY2025 reporting pack, prepared by Inspired Financials.
+An interactive version of the FY2025 reporting pack, prepared by Inspired Financials. Every tab of the workbook is here as a live grid: click any figure to see its formula, what feeds it, where it is used, and the ledger lines behind it.
 It holds the client's FY2025 figures, and anyone with the link can see it.
 
 ## What's here
 
-- `index.html` – the whole report. HTML, CSS, JavaScript and the figures are all inline: no build step and no outside libraries. Only the logo loads from inspiredfinancials.com.
+- `index.html` – the whole report and app. HTML, CSS, JavaScript and the figures are all inline: no build step and no outside libraries. Only the logo loads from inspiredfinancials.com.
 - `.nojekyll` – tells GitHub Pages to serve the files as they are.
 
 ## View it
@@ -31,4 +31,6 @@ Every figure is read from the reporting pack (`Northline_Software_Reporting_pack
 - monthly cash and debtors match the balance sheet;
 - ARR and customer counts match the dashboard.
 
-Every chart has a "Show the numbers" table underneath.
+The page re-runs every ledger filter (1,965 of them) in the browser when it opens and shows how many tie on the overview page.
+
+Every bar and point in a chart opens the cell it comes from.
