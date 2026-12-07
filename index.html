@@ -263,6 +263,69 @@ p.secp{color:var(--mute);margin:0 0 16px}
 .pr small{grid-column:1/-1;color:var(--mute);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pr b{font-variant-numeric:tabular-nums}
 
+
+/* dashboard pages */
+.phero{display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap;margin:6px 0 22px}
+.phero>div:first-child{flex:1;min-width:280px}
+.phero h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em;margin:4px 0 8px;line-height:1.08}
+.phero p{color:var(--mute);margin:0;max-width:820px;font-size:15.5px;line-height:1.5}
+.pbtns{display:flex;gap:8px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.pbtn:hover{border-color:var(--sel);color:var(--sel)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:22px}
+.kcard{padding:16px 18px;text-align:left;transition:transform .2s,box-shadow .2s}
+.kcard:hover{transform:translateY(-2px)}
+.kcard.on{box-shadow:0 0 0 2px var(--sel)}
+.kcard .kl{font-size:13px;color:var(--mute);font-weight:600}
+.kcard .kv{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.kcard .td{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft)}
+.kcard .td.good{color:var(--good);background:var(--fgood)}.kcard .td.bad{color:var(--bad);background:var(--fbad)}
+h2.blk{font-size:22px;letter-spacing:-.02em;margin:36px 0 12px}
+.tcard{margin-bottom:18px;overflow:hidden}
+.tscroll{overflow-x:auto}
+table.st{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.st th{font-size:11.5px;font-weight:600;color:var(--mute);text-align:right;padding:14px 14px 9px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card)}
+.st th.lb,.st th.tx{text-align:left}
+.st td{padding:9px 14px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;vertical-align:top}
+.st td.tx{text-align:left}
+.st td.lb{text-align:left;white-space:normal;min-width:240px;max-width:460px;position:sticky;left:0;background:var(--card);z-index:1}
+.st.wide td.lb{min-width:200px;max-width:260px}
+.st .code{font:11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute);margin-right:8px;background:var(--soft);padding:1px 6px;border-radius:5px}
+.st .sub{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.st .cmt{display:block;color:var(--mute);font-size:12.5px;margin-top:6px;line-height:1.5;white-space:pre-line;max-width:520px}
+.st tr.grp td{background:var(--soft);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding-top:14px}
+.st tr.tot td{font-weight:650;border-top:1.5px solid var(--ink)}
+.st tr.sb td{font-weight:600}
+.st tr.key td{background:var(--tint);font-weight:700;font-size:15px}
+.st tr.mute td{color:var(--mute);font-style:italic;font-size:12.5px}
+.st tr.okr td{color:var(--good)}.st tr.badr td{color:var(--bad)}
+.st tbody tr:hover td{background:color-mix(in srgb,var(--sel) 5%,var(--card))}
+.st td.spc{padding-top:6px;padding-bottom:4px}
+.spk{width:120px;height:28px;display:block}
+.v{font-variant-numeric:tabular-nums;padding:2px 6px;margin:-2px -6px;border-radius:7px;white-space:nowrap}
+.v:hover{background:color-mix(in srgb,var(--sel) 12%,transparent);color:var(--sel)}
+.v.on,.txt.on{box-shadow:0 0 0 2px var(--sel)}
+.v.pg,.v.pb,.v.pn{margin:0;padding:2px 9px;border-radius:999px;font-weight:600;font-size:12.5px}
+.v.pg{color:var(--good);background:var(--fgood)}.v.pb{color:var(--bad);background:var(--fbad)}.v.pn{color:var(--warn);background:var(--note)}
+.txt{text-align:left;white-space:pre-line}.txt:hover{color:var(--link)}
+.lnk{color:var(--link);font-weight:600;text-align:left}
+.nd{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--p1);margin-left:4px;vertical-align:super}
+.tfoot{display:block;padding:10px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--grid)}
+.tfoot:hover{color:var(--link)}
+.paras{padding:18px 22px 8px;margin-bottom:18px;font-size:14.5px;line-height:1.6}
+.paras h3{font-size:16.5px;letter-spacing:-.01em;margin:4px 0 10px;line-height:1.4}
+.paras p{margin:0 0 12px;white-space:pre-line}
+.paras p.mute{color:var(--mute);font-size:13.5px}.paras .badt{color:var(--bad)}.paras .okt{color:var(--good)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:18px}
+.fact{padding:14px 16px}
+.fact .fl{font-weight:600;font-size:13.5px}
+.fact .fv{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.fact .fs{font-size:12.5px;color:var(--mute);margin-top:4px}
+.ilinks{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12px}
+.ilinks a,.ilinks button{color:var(--link)}
+.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 3px var(--sel)}100%{box-shadow:0 0 0 3px transparent}}
+@media (max-width:900px){.st td.lb{min-width:170px}.phero h1{font-size:28px}}
 @media (max-width:900px){
   .menu{display:block}
   .search{min-width:0;width:38px;padding:0;justify-content:center}
@@ -380,13 +443,13 @@ const TOPCOLS = {gl: ['C', 'H', 'E'], leads: ['B', 'D', 'K']};
 // ---------- sidebar ----------
 const SECT = [['Report', '#1f3864'], ['Evidence', '#c55a11'], ['Workings', '#8e8e93'], ['Data', '#2e9e5b'], ['Source reports', '#8e8e93']];
 const section = t => t.group === 'data' ? 'Data' : t.group === 'system' ? 'Source reports' : t.color === 'C55A11' ? 'Evidence' : t.color === 'A6A6A6' ? 'Workings' : 'Report';
-const sheetHref = (name, a = 'A1') => TABLE_SHEET[name] ? '#/t/' + TABLE_SHEET[name] : '#/s/' + enc(name) + '/' + a;
+const sheetHref = name => TABLE_SHEET[name] ? '#/t/' + TABLE_SHEET[name] : name === 'Dashboard' ? '#/o' : '#/p/' + enc(name);
 function renderSide() {
   const g = {}; for (const t of D.tabs) (g[section(t)] ||= []).push(t);
-  let h = '<a class="nav ov" href="#/o" data-nav="o"><i style="background:var(--brand)"></i>Overview</a>';
+  let h = '<a class="nav ov" href="#/o" data-nav="o"><i style="background:var(--brand)"></i>Dashboard</a>';
   for (const [s, col] of SECT) if (g[s]) {
     h += `<div class="sect">${s}</div>`;
-    for (const t of g[s]) { const k = TABLE_SHEET[t.name]; h += `<a class="nav" href="${sheetHref(t.name)}" data-nav="${esc(t.name)}"><i style="background:${col}"></i>${esc(t.name)}${k ? `<small>${nf0.format(D.tables[k].n)} rows</small>` : ''}</a>`; }
+    for (const t of g[s]) { if (t.name === 'Dashboard') continue; const k = TABLE_SHEET[t.name]; h += `<a class="nav" href="${sheetHref(t.name)}" data-nav="${esc(t.name)}"><i style="background:${col}"></i>${esc(t.name)}${k ? `<small>${nf0.format(D.tables[k].n)} rows</small>` : ''}</a>`; }
   }
   side.innerHTML = h;
 }
@@ -427,7 +490,7 @@ function chartCard(def, sheet, extra = '') {
     if (vis.length > 1 || multi) h += `<div class="lg">${vis.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`;
     h += p.kind === 'bar' ? hbars(p, cats) : vplot(p, cats, multi);
   }
-  return h + `<button class="srcbtn" data-go="${esc(sheet + '!' + def.at)}">Where this chart sits in ${esc(sheet)} →</button></figure>`;
+  return h + `<a class="srcbtn" href="#/s/${enc(sheet)}/${def.at}">▦ Chart data in the workbook</a></figure>`;
 }
 function vplot(p, cats, small) {
   const n = Math.max(...p.ss.map(s => s.cells.length)), W = 640, H = small ? 170 : 250;
@@ -451,7 +514,7 @@ function vplot(p, cats, small) {
       const pts = s.cells.map((c, i) => val(c) == null ? null : [X(i), Y(val(c))]);
       let d = '', pen = false; pts.forEach(q => { if (!q) { pen = false; return; } d += (pen ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); pen = true; });
       g += `<path class="ln" pathLength="1" d="${d}" style="stroke:${s.color}"/>`;
-      s.cells.forEach((c, i) => { if (!pts[i]) return; g += `<circle class="pt" cx="${pts[i][0]}" cy="${pts[i][1]}" r="9" data-go="${esc(c.ref)}" data-tip="${tipOf(s, i, c)}"/><circle class="dot" cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" style="fill:${s.color}"/>`; });
+      s.cells.forEach((c, i) => { if (!pts[i]) return; g += `<circle class="pt" cx="${pts[i][0]}" cy="${pts[i][1]}" r="9" data-cell="${esc(c.ref)}" data-tip="${tipOf(s, i, c)}"/><circle class="dot" cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" style="fill:${s.color}"/>`; });
     });
   } else {
     const vis = p.ss.filter(s => !s.hide), gw = band * .72, bw = p.stacked ? gw : gw / vis.length;
@@ -462,7 +525,7 @@ function vplot(p, cats, small) {
         let a, b; if (p.stacked) { if (v >= 0) { a = pos; b = pos += v; } else { a = neg; b = neg += v; } } else { a = 0; b = v; }
         if (s.hide) continue;
         const x = X(i) - gw / 2 + (p.stacked ? 0 : bw * k++), yt = Y(Math.max(a, b)), hgt = Math.max(Math.abs(Y(a) - Y(b)), v ? 1 : 0);
-        g += `<rect class="bar" x="${x.toFixed(1)}" y="${yt.toFixed(1)}" width="${Math.max(bw - 2, 1).toFixed(1)}" height="${hgt.toFixed(1)}" rx="3" style="fill:${s.color};animation-delay:${i * 30}ms" data-go="${esc(c.ref)}" data-tip="${tipOf(s, i, c)}"/>`;
+        g += `<rect class="bar" x="${x.toFixed(1)}" y="${yt.toFixed(1)}" width="${Math.max(bw - 2, 1).toFixed(1)}" height="${hgt.toFixed(1)}" rx="3" style="fill:${s.color};animation-delay:${i * 30}ms" data-cell="${esc(c.ref)}" data-tip="${tipOf(s, i, c)}"/>`;
       }
     }
   }
@@ -476,7 +539,7 @@ function hbars(p, cats) {
   s.cells.forEach((c, i) => {
     const v = val(c) || 0, y = m.t + i * rowH, x0 = X(Math.min(0, v)), w = Math.abs(X(v) - X(0));
     g += `<text x="${m.l - 8}" y="${y + 17}" text-anchor="end">${esc(wrapWords(cats[i] ?? '', 26, 1)[0] || '')}</text>`;
-    g += `<rect class="bar hb" x="${x0}" y="${y + 5}" width="${Math.max(w, 1)}" height="${rowH - 10}" rx="3" style="fill:${s.color};animation-delay:${i * 30}ms" data-go="${esc(c.ref)}" data-tip="${esc((cats[i] ?? '') + ': ' + (c.x.t ?? ''))}"/>`;
+    g += `<rect class="bar hb" x="${x0}" y="${y + 5}" width="${Math.max(w, 1)}" height="${rowH - 10}" rx="3" style="fill:${s.color};animation-delay:${i * 30}ms" data-cell="${esc(c.ref)}" data-tip="${esc((cats[i] ?? '') + ': ' + (c.x.t ?? ''))}"/>`;
     g += `<text x="${X(v) + (v < 0 ? -6 : 6)}" y="${y + 17}" text-anchor="${v < 0 ? 'end' : 'start'}">${esc(c.x.t ?? '')}</text>`;
   });
   return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
@@ -505,7 +568,7 @@ function renderSheet(name) {
   t += '</tbody></table>';
   const sub = (sh.cells.A2 || sh.cells.B2 || {}).t || '';
   const charts = sh.charts.length ? `<details class="charts" open><summary>${sh.charts.length} chart${sh.charts.length > 1 ? 's' : ''} on this sheet · click any bar or point to jump to its number</summary><div class="cgrid">${sh.charts.map(d => chartCard(d, name)).join('')}</div></details>` : '';
-  main.innerHTML = `<div class="shead"><div><h1>${esc(name)}</h1>${sub && sub !== name ? `<p>${esc(sub)}</p>` : ''}</div><div class="keys">Click a figure to see what it's made of<br><kbd>←↑→↓</kbd> move · <kbd>⌘[</kbd> source · <kbd>⌘]</kbd> used in · <kbd>⌘K</kbd> search</div></div>
+  main.innerHTML = `<div class="shead"><div><h1>${esc(name)}</h1>${sub && sub !== name ? `<p>${esc(sub)}</p>` : ''}</div><a class="pbtn" style="margin-left:auto" href="#/p/${enc(name)}">◧ Dashboard view</a><div class="keys" style="margin-left:0">Click a figure to see what it's made of<br><kbd>←↑→↓</kbd> move · <kbd>⌘[</kbd> source · <kbd>⌘]</kbd> used in · <kbd>⌘K</kbd> search</div></div>
   <div class="fxbar"><div class="namebox" id="nb"></div><div class="fxi">fx</div><div class="ftxt" id="fx"></div></div>
   <div class="gridwrap" id="gw">${t}</div>
   <div class="legendkeys" style="margin-bottom:18px"><span><i style="background:color-mix(in srgb,var(--p0) 30%,transparent);box-shadow:inset 0 0 0 1px var(--p0)"></i>feeds the selected figure</span><span><i style="background:var(--dep)"></i>uses the selected figure</span><span><i style="background:var(--p1)"></i>red corner = note</span></div>${charts}`;
@@ -542,7 +605,8 @@ function select(a, how = {}) {
   (x.d || []).forEach(ref => { const p = pref(ref); if (p.sheet === G.name) mark(G.td[colL(p.c1) + p.r1], 'dep'); });
   G.addr = a;
   $('#nb').textContent = a;
-  $('#fx').innerHTML = x.f ? fmla(x, G.name, true) : `<span>${esc(x.t ?? '')}</span>`;
+  CUR = G.name + '!' + a;
+  $('#fx').innerHTML = x.f ? fmla(x, G.name, CUR) : `<span>${esc(x.t ?? '')}</span>`;
   history.replaceState(null, '', '#/s/' + enc(G.name) + '/' + a);
   const ref = G.name + '!' + a;
   if (how.push && trail[trail.length - 1] !== ref) { trail.push(ref); if (trail.length > 8) trail.shift(); }
@@ -550,15 +614,15 @@ function select(a, how = {}) {
   if ((has && how.open !== false) || !insp.hidden) showInsp(G.name, a);
   if (td && how.scroll !== false) { if (innerWidth <= 900 && !insp.hidden) G.wrap.scrollIntoView({block: 'start'}); td.scrollIntoView({block: 'nearest', inline: 'nearest'}); }
 }
-function fmla(x, sheet, bar) {
+function fmla(x, sheet, ref) {
   let s = typeof x.f[0] === 'string' && x.f[0].startsWith('=') ? '' : '<span>=</span>';
-  for (const seg of x.f) s += typeof seg === 'number' ? chip(x, seg, sheet) : `<span>${esc(seg)}</span>`;
+  for (const seg of x.f) s += typeof seg === 'number' ? chip(x, seg, sheet, ref) : `<span>${esc(seg)}</span>`;
   return s;
 }
-function chip(x, i, sheet) {
+function chip(x, i, sheet, me) {
   const ref = x.p[i], p = pref(ref), key = TABLE_SHEET[p.sheet];
   const qi = key ? (x.q || []).findIndex(q => q[0] === key) : -1;
-  return `<button class="chip pc${i % 6}" ${qi >= 0 ? `data-open="${esc(sheet + '!' + G?.addr)}" data-qi="${qi}"` : `data-go="${esc(ref)}"`} title="${esc(labelOf(ref))}">${esc(short(ref, sheet))}</button>`;
+  return `<button class="chip pc${i % 6}" ${qi >= 0 ? `data-open="${esc(me)}" data-qi="${qi}"` : `data-go="${esc(ref)}"`} title="${esc(labelOf(ref))}">${esc(short(ref, sheet))}</button>`;
 }
 function labelOf(ref) {
   const p = pref(ref);
@@ -570,13 +634,13 @@ function labelOf(ref) {
 function showInsp(sheet, a) {
   const x = cellAt(sheet, a) || {}, ref = sheet + '!' + a;
   let h = `<div class="ihead"><div class="crumbs">${trail.map(r => `<button data-go="${esc(r)}" class="${r === ref ? 'on' : ''}">${esc(r.replace('!', ' › '))}</button>`).join('')}</div><button class="x" data-close aria-label="Close">×</button></div><div class="ibody">`;
-  h += `<div class="iloc">${esc(sheet)} · ${a}</div>`;
+  h += `<div class="iloc">${esc(sheet)} · ${a}</div><div class="ilinks"><a href="#/s/${enc(sheet)}/${a}">▦ See it in the workbook</a>${view === 'page' && P === sheet ? '' : `<button data-go="${esc(ref)}">◧ See it on its page</button>`}</div>`;
   if (x.lab) h += `<div class="ilab">${esc(x.lab)}</div>`;
   const t = x.t ?? '';
   h += `<div class="ival ${t.length > 28 ? 'long' : ''}">${t ? esc(t) : '<span class="mute" style="font-size:16px;font-weight:400">Empty cell</span>'}</div>`;
   if (x.n) h += `<div class="inote"><b>Note</b>${esc(x.n)}</div>`;
   if (x.h) h += `<button class="golink" data-go="${esc(x.h)}">${isUrl(x.h) ? 'Open link ↗' : 'Go to ' + esc(short(x.h, sheet)) + ' →'}</button>`;
-  if (x.f) h += `<div class="isec"><h4>Formula</h4><div class="ffull">${fmla(x, sheet)}</div></div>`;
+  if (x.f) h += `<div class="isec"><h4>Formula</h4><div class="ffull">${fmla(x, sheet, ref)}</div></div>`;
   if (x.q) h += `<div class="isec"><h4>From the ledger <small>· re-run live in your browser</small></h4>${x.q.map((q, i) => `<div class="lq" id="lq${i}">${ledgerBlock(ref, i)}</div>`).join('')}</div>`;
   const made = (x.p || []).map((r, i) => [r, i]).filter(([r]) => !pref(r).whole || !TABLE_SHEET[pref(r).sheet]);
   if (made.length) h += `<div class="isec"><h4>Made of <small>· ${made.length}</small></h4>${made.map(([r, i]) => refRow(r, 'pc' + (i % 6), sheet)).join('')}</div>`;
@@ -677,9 +741,177 @@ function renderRows() {
 }
 const tableHash = (key, f) => '#/t/' + key + (f && f.length ? '?f=' + enc(JSON.stringify(f)) : '');
 
+// ---------- dashboard pages (each tab laid out as a report page, built from its cells) ----------
+let P = null, CUR = null;
+const sectionOf = name => { const t = D.tabs.find(t => t.name === name); return t ? section(t) : ''; };
+function rowsOf(sh) {
+  const rows = [];
+  for (const [a, x] of Object.entries(sh.cells)) {
+    if (x.t == null || String(x.t).trim() === '') continue;
+    const p = A(a); (rows[p.r] ||= []).push({a, c: p.c, r: p.r, x, s: x.s != null ? D.styles[x.s] : '', end: p.c + (x.m ? x.m[1] - 1 : 0)});
+  }
+  rows.forEach(r => r && r.sort((p, q) => p.c - q.c));
+  return rows;
+}
+function chartCellSet(name) { // helper ranges that only feed a chart (and their header row)
+  const set = new Set();
+  for (const ch of D.sheets[name].charts) for (const pt of ch.parts) for (const s of pt.series) for (const r of [s.val, s.cat, s.name]) {
+    if (!r || !r.includes('!')) continue;
+    let q; try { q = pref(r); } catch (e) { continue; }
+    if (q.sheet !== name || !q.c1 || q.whole) continue;
+    for (const a of rangeCells(q)) set.add(a);
+    if (r !== s.name && q.r1 > 1) for (let c = q.c1; c <= q.c2; c++) set.add(colL(c) + (q.r1 - 1));
+  }
+  return set;
+}
+function parseSheet(name) {
+  const sh = D.sheets[name], rows = rowsOf(sh), cc = chartCellSet(name), blocks = [], hero = {links: []};
+  for (let r = 1; r <= 3; r++) for (const k of rows[r] || []) {
+    if (k.x.h) hero.links.push(k); else if (r === 1) hero.co ||= k; else if (!hero.title) hero.title = k; else hero.sub ||= k;
+  }
+  let regions = [];
+  const add = (type, r, k) => { const last = blocks[blocks.length - 1]; if (last && last.type === type && r - last.r2 <= 2) { last.items.push(k); last.r2 = r; } else blocks.push({type, r1: r, r2: r, items: [k]}); };
+  for (let r = 4; r <= sh.nrow; r++) {
+    const cells = rows[r] || [];
+    regions = regions.filter(g => cells.some(k => k.c >= g.c1 - 2 && k.c <= g.cx + 3)); // a blank row ends a table
+    const runs = [];
+    for (const k of cells.filter(k => /\bf-hd\b/.test(k.s))) { const last = runs[runs.length - 1]; const below = sh.cells[colL(k.c) + (r + 1)], textBelow = below?.t && (typeof below.v !== 'number' || /[a-z]/i.test(below.t));
+      if (last && k.c - last.c2 <= 3 && !/^chart data/i.test(k.x.t) && !(k.c - last.c2 > 1 && textBelow)) { /* a gap then a text column = a new table alongside */ last.cells.push(k); last.c2 = k.end; } else runs.push({c1: k.c, c2: k.end, cells: [k]}); }
+    const used = new Set();
+    for (const run of runs) {
+      run.cells.forEach(k => used.add(k.a));
+      // a new header to the right of a table's own headers trims that table instead of ending it
+      regions = regions.filter(g => { if (g.cx < run.c1 || g.c1 > run.c2) return true; if (run.c1 > g.c2) { g.cx = run.c1 - 1; return true; } return false; });
+      if (run.cells.length === 1) { blocks.push({type: 'title', r1: r, r2: r, k: run.cells[0]}); continue; }
+      const g = {type: 'table', r1: r, c1: run.c1, c2: run.c2, cx: run.c2, head: run.cells, rows: {}};
+      regions.push(g); if (!/^chart data/i.test(run.cells[0].x.t)) blocks.push(g); // helper ranges for charts are not shown
+    }
+    const loose = [];
+    for (const k of cells) {
+      if (used.has(k.a)) continue;
+      // chart-only cells join a table only inside its header columns
+      const g = cc.has(k.a) ? regions.find(g => k.c >= g.c1 && k.c <= g.c2) : regions.find(g => k.c >= g.c1 && k.c <= g.cx) || regions.find(g => k.c >= g.c1 - 2 && k.c <= g.cx + 3);
+      if (g) { (g.rows[r] ||= []).push(k); g.c1 = Math.min(g.c1, k.c); g.cx = Math.max(g.cx, k.end); }
+      else if (!cc.has(k.a)) loose.push(k);
+    }
+    if (!loose.length) continue;
+    if (loose.length === 1) add(loose[0].x.h ? 'links' : 'text', r, loose[0]); else add('facts', r, loose);
+  }
+  // drop tables made only of chart helper cells
+  return {hero, blocks: blocks.filter(b => b.type !== 'table' || Object.values(b.rows).flat().some(k => !cc.has(k.a)))};
+}
+const pillOf = s => /c-good|f-good/.test(s) ? 'pg' : /c-bad|f-bad|f-badsolid/.test(s) ? 'pb' : /f-note|c-warn|f-warn/.test(s) ? 'pn' : '';
+const numEl = (name, k) => { const ref = esc(name + '!' + k.a); return `<button class="v ${pillOf(k.s)}" data-cell="${ref}" data-at="${ref}">${esc(k.x.t)}${k.x.n ? '<i class="nd"></i>' : ''}</button>`; };
+function textEl(name, k) {
+  const ref = esc(name + '!' + k.a);
+  if (k.x.h) return `<button class="lnk" data-go="${esc(k.x.h)}" data-at="${ref}">${esc(k.x.t)} →</button>`;
+  if (k.x.f || k.x.n) return `<button class="txt" data-cell="${ref}" data-at="${ref}">${esc(k.x.t)}${k.x.n ? '<i class="nd"></i>' : ''}</button>`;
+  return `<span data-at="${ref}">${esc(k.x.t)}</span>`;
+}
+function sparkSvg(vs) {
+  if (vs.length < 2) return '';
+  const lo = Math.min(...vs), hi = Math.max(...vs), W = 120, H = 28, X = i => 2 + (W - 4) * i / (vs.length - 1), Y = v => 3 + (H - 6) * (1 - (v - lo) / ((hi - lo) || 1));
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}"><path d="${vs.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('')}" fill="none" stroke="var(--s1)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${X(vs.length - 1)}" cy="${Y(vs[vs.length - 1])}" r="2.5" fill="var(--s1)"/></svg>`;
+}
+function analyse(g) {
+  const rs = Object.keys(g.rows).map(Number).sort((a, b) => a - b), hdAt = c => g.head.find(k => k.c <= c && c <= k.end), cols = [];
+  for (let c = g.c1; c <= g.cx; c++) {
+    const data = rs.map(r => g.rows[r].find(k => k.c === c)).filter(Boolean), hd = hdAt(c);
+    if (!data.length && !(hd && hd.c === c)) continue;
+    const nums = data.filter(k => typeof k.x.v === 'number' && !/[a-z]/i.test(k.x.t)).length, len = data.reduce((s, k) => s + String(k.x.t).length, 0) / (data.length || 1), ht = hd && hd.c === c ? String(hd.x.t) : '';
+    cols.push({c, ht, kind: /^code$/i.test(ht) ? 'code' : nums && nums >= data.length / 2 ? 'num' : len > 24 ? 'long' : 'txt'});
+  }
+  let label = cols.find(x => x.kind === 'txt' || x.kind === 'long') || cols[0];
+  const firstNum = cols.findIndex(x => x.kind === 'num'), under = [], show = [];
+  cols.forEach((x, i) => { if (x === label || x.kind === 'code') return; if (x.kind === 'num') show.push(x); else if (x.kind === 'long' || (firstNum >= 0 && i < firstNum)) under.push(x); else show.push(x); });
+  return {rs, label, code: cols.find(x => x.kind === 'code'), under, show, hdAt};
+}
+function tableCard(g, name) {
+  const {rs, label, code, under, show} = analyse(g);
+  if (!rs.length || !label) return '';
+  const get = (r, c) => g.rows[r]?.find(k => k.c === c), nums = show.filter(x => x.kind === 'num'), wide = nums.length >= 10, span = 1 + (wide ? 1 : 0) + show.length;
+  let body = '';
+  for (const r of rs) {
+    const L = get(r, label.c), ls = L?.s || '', hasVal = show.some(x => get(r, x.c)), all = g.rows[r].map(k => k.s).join(' ');
+    const kind = !hasVal && /f-soft|f-tint|\bb\b/.test(ls) ? 'grp' : /\bh3\b/.test(ls) || (/f-tint/.test(ls) && hasVal) ? 'key' : /\bbt\b/.test(all) && /\bb\b/.test(all) ? 'tot' : /\bb\b/.test(ls) ? 'sb' : /\bi\b/.test(ls) ? 'mute' : '';
+    if (kind === 'grp') { body += `<tr class="grp"><td class="lb" colspan="${span}">${L ? textEl(name, L) : ''}</td></tr>`; continue; }
+    const cd = code && get(r, code.c), subs = under.map(x => get(r, x.c)).filter(Boolean);
+    const lb = `${cd ? `<span class="code">${esc(cd.x.t)}</span>` : ''}${L ? textEl(name, L) : ''}${subs.map((k, i) => `<span class="${i === 0 && String(k.x.t).length < 70 ? 'sub' : 'cmt'}">${textEl(name, k)}</span>`).join('')}`;
+    const sp = wide ? `<td class="spc">${sparkSvg(nums.map(x => get(r, x.c)?.x.v).map(v => typeof v === 'number' ? v : 0))}</td>` : '';
+    body += `<tr class="${kind} ${/c-good/.test(ls) ? 'okr' : /c-bad/.test(ls) ? 'badr' : ''}"><td class="lb">${lb}</td>${sp}${show.map(x => { const k = get(r, x.c); return `<td class="${x.kind === 'num' ? '' : 'tx'}">${k ? numEl(name, k) : ''}</td>`; }).join('')}</tr>`;
+  }
+  return `<div class="tcard card rise"><div class="tscroll"><table class="st ${wide ? 'wide' : ''}"><thead><tr><th class="lb">${esc(label.ht)}</th>${wide ? '<th>Trend</th>' : ''}${show.map(x => `<th class="${x.kind === 'num' ? '' : 'tx'}">${esc(x.ht)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><a class="tfoot" href="#/s/${enc(name)}/${colL(g.c1)}${g.r1}">▦ View in workbook</a></div>`;
+}
+function kpiStrip(g, name) {
+  const {rs, label, hdAt} = analyse(g); if (!label) return '';
+  const hdText = c => String(hdAt(c)?.x.t || '');
+  let cur = 0, pri = 0;
+  const yr = c => { const t = hdText(c); return /%|change|days/i.test(t) && !/£/.test(t) ? 0 : +(t.match(/20\d\d/) || [0])[0]; };
+  let top = 0; for (let c = g.c1; c <= g.cx; c++) top = Math.max(top, yr(c));
+  for (let c = g.c1; c <= g.cx; c++) { if (!cur && top && yr(c) === top) cur = c; if (!pri && top && yr(c) === top - 1) pri = c; }
+  if (!cur) return '';
+  const get = (r, c) => g.rows[r]?.find(k => k.c === c);
+  const rank = o => /\bh3\b/.test(o.L.s) ? 0 : /\bbt\b/.test(o.L.s) ? 1 : 2;
+  const pick = rs.map(r => ({r, L: get(r, label.c), V: get(r, cur), Pv: pri ? get(r, pri) : null}))
+    .filter(o => o.L && o.V && typeof o.V.x.v === 'number' && /\bb\b/.test(o.L.s))
+    .sort((a, b) => rank(a) - rank(b) || a.r - b.r).slice(0, 4).sort((a, b) => a.r - b.r);
+  if (pick.length < 2) return '';
+  return `<div class="kpis">${pick.map(o => {
+    const v = o.V.x.v, p = o.Pv && typeof o.Pv.x.v === 'number' ? o.Pv.x.v : null, st = g.rows[o.r].map(k => k.s).join(' ');
+    const pc = /c-good|f-good/.test(st) ? 'good' : /c-bad|f-bad/.test(st) ? 'bad' : '';
+    let d = '';
+    if (p != null) { const pct = /%$/.test(o.V.x.t); const dv = pct ? (v - p) * 100 : p ? (v - p) / Math.abs(p) * 100 : null; if (dv != null && isFinite(dv)) d = `${dv >= 0 ? '▲' : '▼'} ${Math.abs(dv).toFixed(Math.abs(dv) < 10 ? 1 : 0)}${pct ? ' pts' : '%'} vs ${esc(hdText(pri).replace(/£/g, '').trim())} (${esc(o.Pv.x.t)})`; }
+    return `<button class="kcard card rise" data-cell="${esc(name + '!' + o.V.a)}"><div class="kl">${esc(o.L.x.t)}</div><div class="kv">${esc(o.V.x.t)}</div>${d ? `<span class="td ${pc}">${d}</span>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+function blockHtml(b, name) {
+  if (b.type === 'title') return `<h2 class="blk" data-at="${esc(name + '!' + b.k.a)}">${esc(b.k.x.t)}</h2>`;
+  if (b.type === 'table') return tableCard(b, name);
+  if (b.type === 'links') return `<div class="xgrid" style="margin-bottom:16px">${b.items.map(k => { const [ti, ...rest] = String(k.x.t).split(' – '); return `<button class="xcard card" data-go="${esc(k.x.h)}" data-at="${esc(name + '!' + k.a)}"><b>${esc(ti)}</b>${rest.length ? `<p>${esc(rest.join(' – '))}</p>` : ''}</button>`; }).join('')}</div>`;
+  if (b.type === 'text') return `<div class="paras card rise">${b.items.map(k => { const head = /\bh3\b/.test(k.s) || (/\bb\b/.test(k.s) && String(k.x.t).length < 90); return head ? `<h3>${textEl(name, k)}</h3>` : `<p class="${/\bi\b/.test(k.s) ? 'mute' : ''} ${/c-bad/.test(k.s) ? 'badt' : /c-good/.test(k.s) ? 'okt' : ''}">${textEl(name, k)}</p>`; }).join('')}</div>`;
+  if (b.type === 'facts') return `<div class="facts">${b.items.map(ks => { const [l, ...rest] = ks; return `<div class="fact card rise"><div class="fl">${textEl(name, l)}</div>${rest.map(k => typeof k.x.v === 'number' ? `<div class="fv">${numEl(name, k)}</div>` : `<div class="fs">${/f-|c-good|c-bad/.test(k.s) ? numEl(name, k) : textEl(name, k)}</div>`).join('')}</div>`; }).join('')}</div>`;
+  return '';
+}
+function renderPage(name) {
+  P = name; view = 'page'; G = null; markNav(name);
+  const sh = D.sheets[name], wb = `<a class="pbtn" href="#/s/${enc(name)}/A1">▦ Workbook view</a>`;
+  if (name === 'Key observations') {
+    main.innerHTML = `<section class="phero rise"><div><div class="eyebrow">Report</div><h1>${esc(cellAt(name, 'B2')?.t || name)}</h1><p>${esc(cellAt(name, 'B3')?.t || '')}</p></div><div class="pbtns">${wb}</div></section>${obsCards(true)}`;
+    window.scrollTo(0, 0); return;
+  }
+  let {hero, blocks} = parseSheet(name);
+  if (D.tabs.find(t => t.name === name)?.group !== 'report' || !blocks.length) { // plain lists: first row with 2+ cells is the header
+    const rows = rowsOf(sh), hr = rows.findIndex(r => r && r.length >= 2);
+    if (hr > 0) { const g = {type: 'table', r1: hr, c1: 1, c2: sh.ncol, cx: sh.ncol, head: rows[hr], rows: {}}; for (let r = hr + 1; r <= sh.nrow; r++) if (rows[r]) g.rows[r] = rows[r]; blocks = [g]; hero = {title: {x: {t: name}}, sub: rows.slice(1, hr).flat().filter(Boolean)[0], links: []}; }
+  }
+  let h = `<section class="phero rise"><div><div class="eyebrow">${esc(sectionOf(name))}</div><h1>${esc(hero.title?.x.t || name)}</h1>${hero.sub ? `<p>${esc(hero.sub.x.t)}</p>` : ''}</div><div class="pbtns">${hero.links.map(k => `<button class="pbtn" data-go="${esc(k.x.h)}">${esc(k.x.t)}</button>`).join('')}${wb}</div></section>`;
+  const first = blocks.find(b => b.type === 'table');
+  if (first) h += kpiStrip(first, name);
+  if (sh.charts.length) h += `<div class="cgrid" style="margin-bottom:22px">${sh.charts.map((d, i) => chartCard(d, name, sh.charts.length % 2 && i === 0 && sh.charts.length > 1 ? 'wide' : '')).join('')}</div>`;
+  for (const b of blocks) h += blockHtml(b, name);
+  main.innerHTML = h; window.scrollTo(0, 0);
+}
+function openCell(ref, el) {
+  for (const o of document.querySelectorAll('[data-cell].on')) o.classList.remove('on');
+  (el ? [el] : main.querySelectorAll(`[data-cell="${CSS.escape(ref)}"]`)).forEach(e => e.classList.add('on'));
+  if (trail[trail.length - 1] !== ref) { trail.push(ref); if (trail.length > 8) trail.shift(); }
+  CUR = ref; const i = ref.lastIndexOf('!');
+  showInsp(ref.slice(0, i), ref.slice(i + 1));
+  if (view === 'page' && ref.slice(0, i) === P) history.replaceState(null, '', '#/p/' + enc(P) + '/' + ref.slice(i + 1));
+}
+function focusRef(ref) {
+  let el = main.querySelector(`[data-at="${CSS.escape(ref)}"]`);
+  if (!el) { const p = pref(ref); el = [...main.querySelectorAll('[data-at]')].find(e => { const q = e.dataset.at, i = q.lastIndexOf('!'); return q.slice(0, i) === p.sheet && A(q.slice(i + 1))?.r === p.r1; }); }
+  if (!el) return false;
+  el.closest('details')?.setAttribute('open', '');
+  el.scrollIntoView({block: 'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  if (el.dataset.cell) openCell(el.dataset.cell, el);
+  return true;
+}
+
 // ---------- overview ----------
 function showOverview() {
-  view = 'o'; G = null; markNav('o'); closeInsp();
+  view = 'o'; G = null; P = 'Dashboard'; markNav('o'); closeInsp();
   const db = D.sheets['Dashboard'].cells, rm = D.sheets['Read me'].cells, ko = D.sheets['Key observations'].cells, E = {};
   const c = (m, a) => m[a] || E;
   const alias = (sheet, a) => { const x = cellAt(sheet, a) || E; return x.f && x.f.length === 2 && x.f[1] === 0 ? x.p[0] : sheet + '!' + a; };
@@ -690,29 +922,38 @@ function showOverview() {
   for (const [lr, cols] of [[6, 'BEH'], [11, 'BEH']]) for (const col of cols) {
     const L = c(db, col + lr), V = c(db, col + (lr + 1)), d = c(db, col + (lr + 2)), n = c(db, col + (lr + 3)); if (!V.t) continue;
     const ds = D.styles[d.s] || '', dc = /c-good/.test(ds) ? 'good' : /c-bad/.test(ds) ? 'bad' : '';
-    h += `<button class="tile card rise" data-go="${esc(alias('Dashboard', col + (lr + 1)))}"><div class="tl1">${esc(L.t)}</div><div class="tv">${esc(V.t)}</div>${d.t ? `<span class="td ${dc}">${esc(d.t)}</span>` : ''}${n.t ? `<div class="tn">${esc(n.t)}</div>` : ''}<div class="go">See how it's built →</div></button>`;
+    h += `<button class="tile card rise" data-at="Dashboard!${col}${lr + 1}" data-go="${esc(alias('Dashboard', col + (lr + 1)))}"><div class="tl1">${esc(L.t)}</div><div class="tv">${esc(V.t)}</div>${d.t ? `<span class="td ${dc}">${esc(d.t)}</span>` : ''}${n.t ? `<div class="tn">${esc(n.t)}</div>` : ''}<div class="go">See how it's built →</div></button>`;
   }
   h += '</div>';
   const ch = D.sheets['Dashboard'].charts;
   if (ch.length) h += `<h2 class="sec">The year in three charts</h2><p class="secp">Tap any bar or point to open the number behind it.</p><div class="cgrid">${ch.map((d, i) => chartCard(d, 'Dashboard', i === 0 ? 'wide' : '')).join('')}</div>`;
-  h += `<h2 class="sec">What we found</h2><p class="secp">Three observations, each with the proof from your own books.</p>`;
-  for (const [r, s, e] of [[7, 13, 29], [8, 31, 46], [9, 48, 64]]) {
-    const u = c(ko, 'B' + r), t = c(ko, 'C' + r), w = c(ko, 'D' + r); if (!t.t) continue;
-    let rows = '';
-    for (let rr = s + 1; rr <= e; rr++) {
-      const lab = c(ko, 'B' + rr), tx = c(ko, 'C' + rr), pr = c(ko, 'D' + rr);
-      if (!tx.t && !lab.t) continue;
-      rows += `<div class="ol">${esc(lab.t || '')}</div><div class="ot">${tx.f || tx.n ? `<button class="txt" data-go="${esc('Key observations!C' + rr)}">${esc(tx.t || '')}</button>` : esc(tx.t || '')}${pr.h && pr.t ? `<br><button class="proof" data-go="${esc(pr.h)}">${esc(pr.t)} →</button>` : ''}</div>`;
-    }
-    h += `<article class="ocard card rise"><div class="ohead"><span class="pill ${/badsolid/.test(D.styles[u.s] || '') ? 'u-bad' : 'u-warn'}">${esc(u.t || '')}</span><div class="otitle">${esc(t.t)}</div>${w.t ? `<button class="oworth" data-go="${esc(w.h || 'Key observations!D' + r)}">${esc(w.t)} →</button>` : ''}</div><details><summary>Read the reasoning and the proof</summary><div class="orows">${rows}</div></details></article>`;
-  }
-  h += `<h2 class="sec">Explore the pack</h2><p class="secp">Every tab of the workbook, with its formulas, notes and links intact.</p><div class="xgrid">`;
+  h += `<h2 class="sec">What we found</h2><p class="secp">Three observations, each with the proof from your own books.</p>${obsCards(false)}`;
+  h += `<h2 class="sec">Explore the pack</h2><p class="secp">Every tab of the workbook, laid out as a page, with its formulas, notes and links intact.</p><div class="xgrid">`;
   const col = Object.fromEntries(D.tabs.map(t => [t.name, (SECT.find(s => s[0] === section(t)) || SECT[0])[1]]));
   for (let r = 6; r <= 18; r++) {
     const x = c(rm, 'A' + r); if (!x.t || !x.h) continue;
     const [ti, ...rest] = x.t.split(' – '), tgt = pref(x.h).sheet;
     h += `<button class="xcard card" data-go="${esc(x.h)}"><b><i style="background:${col[tgt] || 'var(--brand)'}"></i>${esc(ti)}</b><p>${esc(rest.join(' – '))}</p></button>`;
   }
+  OVERVIEW_TAIL(h);
+}
+function obsCards(open) {
+  const ko = D.sheets['Key observations'].cells, E = {}, c = (m, a) => m[a] || E;
+  let h = '';
+  for (const [r, s, e] of [[7, 13, 29], [8, 31, 46], [9, 48, 64]]) {
+    const u = c(ko, 'B' + r), t = c(ko, 'C' + r), w = c(ko, 'D' + r); if (!t.t) continue;
+    let rows = '';
+    for (let rr = s + 1; rr <= e; rr++) {
+      const lab = c(ko, 'B' + rr), tx = c(ko, 'C' + rr), pr = c(ko, 'D' + rr);
+      if (!tx.t && !lab.t) continue;
+      const at = esc('Key observations!C' + rr);
+      rows += `<div class="ol">${esc(lab.t || '')}</div><div class="ot">${tx.f || tx.n ? `<button class="txt" data-cell="${at}" data-at="${at}">${esc(tx.t || '')}</button>` : `<span data-at="${at}">${esc(tx.t || '')}</span>`}${pr.h && pr.t ? `<br><button class="proof" data-go="${esc(pr.h)}">${esc(pr.t)} →</button>` : ''}</div>`;
+    }
+    h += `<article class="ocard card rise" data-at="${esc('Key observations!B' + s)}"><div class="ohead"><span class="pill ${/badsolid/.test(D.styles[u.s] || '') ? 'u-bad' : 'u-warn'}">${esc(u.t || '')}</span><div class="otitle">${esc(t.t)}</div>${w.t ? `<button class="oworth" data-go="${esc(w.h || 'Key observations!D' + r)}">${esc(w.t)} →</button>` : ''}</div><details${open ? ' open' : ''}><summary>Read the reasoning and the proof</summary><div class="orows">${rows}</div></details></article>`;
+  }
+  return h;
+}
+function OVERVIEW_TAIL(h) {
   const st = D.stats;
   h += `</div><h2 class="sec">How to use it</h2><div class="how"><div class="card"><b>Click a number</b>See its formula, what feeds it, where it is used, and the ledger lines behind it.</div><div class="card"><b>Jump like Excel</b>Coloured references in a formula take you to the source. <kbd>⌘[</kbd> goes to the source, <kbd>⌘]</kbd> to where it is used.</div><div class="card"><b>Open the lines</b>Any ledger figure opens the general ledger, filtered to the rows that make it up.</div><div class="card"><b>Search</b><kbd>⌘K</kbd> finds any figure, label or sheet in the pack.</div></div>
   <footer class="foot"><div class="stats"><div><b>${nf0.format(st.formulas)}</b>formulas</div><div><b>${nf0.format(st.rerun)}</b>recalculated independently</div><div><b>${nf0.format(st.excel_compared)}</b>numbers checked against Excel, ${st.excel_differ} differ</div><div><b id="selfck">…</b>ledger queries re-run in this browser</div></div><span style="margin-left:auto;display:flex;align-items:center;gap:10px">Prepared by <span class="logo full" style="--h:44px"><img src="https://www.inspiredfinancials.com/assets/new_logo_full-1An0bLFb.png" alt="Inspired Financials"></span></span></footer>`;
@@ -753,10 +994,10 @@ function pickHit(i) { const e = hits[i]; if (!e) return; closePal(); e.tab ? (lo
 function go(ref) {
   if (!ref) return;
   if (isUrl(ref)) { window.open(ref, '_blank', 'noopener'); return; }
-  if (G && G.addr) { const me = G.name + '!' + G.addr; if (trail[trail.length - 1] !== me) trail.push(me); }
+  if (CUR && trail[trail.length - 1] !== CUR) trail.push(CUR);
   const p = pref(ref);
   if (TABLE_SHEET[p.sheet]) { location.hash = tableHash(TABLE_SHEET[p.sheet], []); return; }
-  const h = '#/s/' + enc(p.sheet) + '/' + colL(p.c1) + (p.whole ? 1 : p.r1);
+  const h = (view === 'sheet' ? '#/s/' : '#/p/') + enc(p.sheet) + '/' + colL(p.c1) + (p.whole ? 1 : p.r1);
   if (location.hash === h) route(); else location.hash = h;
 }
 function route() {
@@ -764,6 +1005,13 @@ function route() {
   if (seg[0] === 's' && D.sheets[seg[1]] && !TABLE_SHEET[seg[1]]) {
     if (view !== 'sheet' || G?.name !== seg[1]) { renderSheet(seg[1]); window.scrollTo(0, 0); if (!seg[2] || seg[2] === 'A1') closeInsp(); }
     return select(seg[2] || 'A1', {push: true, open: !!seg[2] && seg[2] !== 'A1'});
+  }
+  if (seg[0] === 'p' && D.sheets[seg[1]]) {
+    const name = seg[1];
+    if (TABLE_SHEET[name]) return showTable(TABLE_SHEET[name], []);
+    if (name === 'Dashboard') { if (view !== 'o') showOverview(); } else if (view !== 'page' || P !== name) { renderPage(name); closeInsp(); }
+    if (seg[2] && !focusRef(name + '!' + seg[2])) location.replace('#/s/' + enc(name) + '/' + seg[2]);
+    return;
   }
   if (seg[0] === 't' && D.tables[seg[1]]) { let f = []; try { f = JSON.parse(new URLSearchParams(qs || '').get('f') || '[]'); } catch (e) {} return showTable(seg[1], f); }
   showOverview();
@@ -776,6 +1024,7 @@ document.addEventListener('click', e => {
   const tbl = t.closest('[data-tbl]'); if (tbl) { location.hash = tableHash(tbl.dataset.tbl, JSON.parse(tbl.dataset.f)); return; }
   const op = t.closest('[data-open]'); if (op) { const [r, qi] = [op.dataset.open, +op.dataset.qi]; const i = r.lastIndexOf('!'); const q = cellAt(r.slice(0, i), r.slice(i + 1)).q[qi]; location.hash = tableHash(q[0], q[2]); return; }
   const gb = t.closest('[data-gb]'); if (gb) { $('#lq' + gb.dataset.qi).innerHTML = ledgerBlock(gb.dataset.gb, +gb.dataset.qi, gb.dataset.col); return; }
+  const cl = t.closest('[data-cell]'); if (cl && !cl.closest('#insp')) { openCell(cl.dataset.cell, cl.tagName === 'BUTTON' ? cl : null); return; }
   const g = t.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
   const td = t.closest('td[data-a]');
   if (td && G && G.wrap.contains(td)) { const x = G.sh.cells[td.dataset.a]; if (x?.h) { select(td.dataset.a, {open: false}); go(x.h); } else select(td.dataset.a, {push: true}); return; }
